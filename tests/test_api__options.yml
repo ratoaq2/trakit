@@ -4,6 +4,91 @@
   language: en
   commentary: true
 
+? Português (Brasil)
+: options:
+    expected_language: pt-BR
+  language: pt-BR
+
+? Português (Portugal)
+: options:
+    expected_language: pt-BR
+
+? Chinese (Simplified)
+: options:
+    expected_language: zh-Hans
+  language: zh-Hans
+
+? Chinese (Traditional)
+: options:
+    expected_language: zh-Hans
+
+? Español (LA)
+: options:
+    expected_language: es-419
+  language: es-419
+
+? Português
+: options:
+    expected_language: pt-BR
+
+? French (Canada)
+: options:
+    expected_language: fr-CA
+  language: fr-CA
+
+? French HI (Canada)
+: options:
+    expected_language: fr-CA
+  language: fr-CA
+  hearing_impaired: true
+
+? English (Canada)
+: options:
+    expected_language: en-CA
+  language: en-CA
+
+? Greek (Greece)
+: options:
+    expected_language: el-GR
+  language: el-GR
+
+? English (US) / English (UK)
+: options:
+    expected_language: en-GB
+  language: en-GB
+
+? Latin - English Signs
+: options:
+    expected_language: en
+  language: en
+  forced: true
+
+? VFF / VFQ
+: options:
+    expected_language: fr-CA
+  language: fr-CA
+
+? US / BR
+: options:
+    expected_language: pt-BR
+  language: pt-BR
+
+? French (France) / French (Canada)
+: options:
+    expected_language: fr-CA
+  language: fr-CA
+
+? Spanish (Latin American)
+: options:
+    expected_language: en
+
+? movie.pt-BR.forced.srt
+: options:
+    type: filename
+    expected_language: pt-BR
+  language: pt-BR
+  forced: true
+
 ? Signs.2002.en.srt
 : options:
     type: filename

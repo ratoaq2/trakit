@@ -3177,6 +3177,19 @@
 ? Latin (Español PGS)
 : language: es-419
 
+? US Latin
+: language: es-419
+
+? French (Latin)
+: language: fr
+
+? Latin American (Latin America)
+: language: es-419
+
+? Latin American Signs
+: language: es-419
+  forced: true
+
 ? Latin America Spanish
 : language: es-419
 
@@ -3856,6 +3869,9 @@
 : language: en
 
 ? Serbian
+: language: sr
+
+? Serbian (Latin)
 : language: sr
 
 ? Serbian (српски PGS)
