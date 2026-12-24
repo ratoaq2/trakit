@@ -1,6 +1,8 @@
 import argparse
+import io
 import json
 import logging
+import os
 import sys
 import typing
 
@@ -8,17 +10,35 @@ import babelfish
 
 from trakit import TrakItApi, __version__
 
-logging.basicConfig(stream=sys.stdout, format='%(message)s')
-logging.getLogger('CONSOLE').setLevel(logging.INFO)
+logging.basicConfig(stream=sys.stderr, format='%(message)s')
 logging.getLogger('trakit').setLevel(logging.WARNING)
 
-console = logging.getLogger('CONSOLE')
 logger = logging.getLogger('trakit')
+
+
+def emit(text: str) -> None:
+    """Write data to stdout, or exit with code 1 when stdout cannot be written."""
+    try:
+        print(text, flush=True)
+    except OSError as e:
+        # For example, the reader closed the pipe, or the disk is full.
+        logger.error('Could not write to stdout: %s', e)
+        # Python flushes stdout again at exit. Send the rest to devnull, so that it shows no second error.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(1)
+
+
+def expected_language(value: str) -> babelfish.Language:
+    """Convert an IETF tag to a language. argparse shows the error with no traceback."""
+    try:
+        return babelfish.Language.fromietf(value)
+    except (ValueError, babelfish.LanguageReverseError) as e:
+        raise argparse.ArgumentTypeError(f'{value!r} is not a valid language') from e
 
 
 def build_argument_parser() -> argparse.ArgumentParser:
     """Build the argument parser."""
-    opts = argparse.ArgumentParser()
+    opts = argparse.ArgumentParser(prog='trakit')
     opts.add_argument(
         dest='value',
         help='track title to guess',
@@ -31,14 +51,14 @@ def build_argument_parser() -> argparse.ArgumentParser:
         '--expected-language',
         dest='expected_language',
         help='The expected language to be guessed',
-        type=str,
+        type=expected_language,
     )
     conf_opts.add_argument(
         '-t',
         '--type',
         dest='type',
-        help='The input type: trackname or filename. Default is trackname',
-        type=str,
+        help='The input type. Default is trackname',
+        choices=['trackname', 'filename'],
     )
 
     output_opts = opts.add_argument_group('Output')
@@ -82,13 +102,11 @@ def dump(value: str, info: typing.Mapping[str | None, typing.Any], opts: argpars
 
 
 def trakit(value: str, opts: argparse.Namespace) -> typing.Mapping[str | None, typing.Any]:
-    """Extract video metadata."""
-    if not opts.yaml:
-        console.info('Parsing: %s', value)
+    """Guess the metadata of the value and write it to stdout."""
+    logger.debug('trakit %s', __version__)
     options = {k: v for k, v in vars(opts).items() if v is not None}
     info = TrakItApi().trakit(value, options)
-    console.info('trakit %s found: ', __version__)
-    console.info(dump(value, info, opts))
+    emit(dump(value, info, opts))
     return info
 
 
@@ -106,6 +124,13 @@ def execute(args: list[str] | None = None) -> typing.Mapping[str | None, typing.
 
 
 def main(args: list[str] | None = None) -> None:
+    # A program that reads a pipe or a file expects UTF-8. Before Python 3.15, Windows uses the system encoding
+    # there, for example cp1252. A terminal keeps its encoding (None).
+    # A title may hold characters that the encoding does not have. Escape them, do not fail. stderr already does this.
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        encoding = None if sys.stdout.isatty() else 'utf-8'
+        sys.stdout.reconfigure(encoding=encoding, errors='backslashreplace')
+
     execute(args)
 
 

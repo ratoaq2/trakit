@@ -9,10 +9,7 @@ Set Padding 20
 Set Theme "Dracula"
 Set TypingSpeed 40ms
 
-# The GIF does not show the version: the version of the branch is a dev version
 Hide
-Type `trakit() { command trakit "$@" | sed -E 's/^trakit .+ found: $/trakit found: /'; }`
-Enter
 Type "cd /tmp && export PS1='$ ' && clear"
 Enter
 Wait+Line@60s /^\$ *$/

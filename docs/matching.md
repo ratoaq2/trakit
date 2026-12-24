@@ -67,6 +67,20 @@ A code alone (`US`, `br`) gives the language of the country (`implicit-languages
 and `br` gives `pt-BR`. Exception: a lower-case code that is the code of that language gives the language
 only. `fr` gives `fr`, and `FR` gives `fr-FR`.
 
+A region name (`Latin`, `Latin American`) gives `es-419`. It wins over the other words that imply a
+language: `US Latin` gives `es-419`. When the first language name in the rest of the title is not Spanish
+or Latin, that language wins: `Serbian (Latin)` gives `sr`, but `Latin American (Latin America)` gives
+`es-419`.
+
+## Expected language
+
+When a word that implies a language (`VFF`, `US`, `Latin`) does not agree with the expected language,
+trakit does these steps in order. It stops at the first language that agrees:
+
+1. Look for a language name in the title without that word. `Latin - English Signs` with `en` gives `en`.
+2. Look for a language name in the full title. `French (Canada)` with `fr-CA` gives `fr-CA`.
+3. Try another word that implies a language. `VFF / VFQ` with `fr-CA` gives `fr-CA`.
+
 ## File names
 
 For the input type `filename`, trakit reads the language as Jellyfin 12.4 does, and then as subliminal

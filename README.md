@@ -51,7 +51,6 @@ Run trakit with no install step, with [uvx](https://docs.astral.sh/uv/guides/too
 
 ```
 $ uvx trakit "Português (Brasil)"
-...
 {
   "language": "pt-BR"
 }
@@ -61,7 +60,6 @@ Read the name of an external subtitle file:
 
 ```
 $ uvx trakit -t filename "movie.pt-BR.cc.commentary.srt"
-...
 {
   "language": "pt-BR",
   "closed_caption": true,
@@ -97,7 +95,6 @@ A track title:
 
 ```
 $ trakit "Cast and Crew Commentary (English AC3 Stereo)"
-...
 {
   "commentary": true,
   "language": "en"
@@ -108,7 +105,6 @@ A file name. trakit reads the language codes and the flags between the dots:
 
 ```
 $ trakit -t filename "movie.en.forced.srt"
-...
 {
   "language": "en",
   "forced": true
@@ -120,7 +116,6 @@ that you expect, for example the language tag of the track:
 
 ```
 $ trakit -l en "Commentary by director John Français (EU) (English PGS)"
-...
 {
   "commentary": true,
   "language": "en"
@@ -131,7 +126,6 @@ YAML output:
 
 ```
 $ trakit -y "British English (SDH) (PGS)"
-...
 British English (SDH) (PGS):
   language: en-GB
   hearing_impaired: true

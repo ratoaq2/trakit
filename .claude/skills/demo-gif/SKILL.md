@@ -18,8 +18,7 @@ trakit reads only strings. The tape needs no file.
 Change only the lines that you must change: the `trakit` commands.
 
 - Keep the hidden setup at the top. It goes to `/tmp` and sets the prompt to `$ `. The GIF must not show
-  a path of the host. A shell function removes the version from the `trakit <version> found:` line, so
-  that the GIF does not show a dev version and does not change at each release.
+  a path of the host.
 - Keep the `Wait+Line` before `Show`. Without the wait, the first frames show the hidden command.
 - All the output must fit on one screen. If it does not, change `Set Height` and `Set FontSize`. Do not
   let the output scroll.
