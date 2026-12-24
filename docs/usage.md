@@ -6,7 +6,8 @@ This is the full reference for the trakit CLI and the Python API. The README has
 
 ```
 $ trakit --help
-usage: trakit [-h] [-l EXPECTED_LANGUAGE] [-t TYPE] [--debug] [-y] [--version]
+usage: trakit [-h] [-l EXPECTED_LANGUAGE] [-t {trackname,filename}] [--debug]
+              [-y] [--version]
               value
 
 positional arguments:
@@ -18,8 +19,8 @@ options:
 Configuration:
   -l, --expected-language EXPECTED_LANGUAGE
                         The expected language to be guessed
-  -t, --type TYPE       The input type: trackname or filename. Default is
-                        trackname
+  -t, --type {trackname,filename}
+                        The input type. Default is trackname
 
 Output:
   --debug               Print information for debugging trakit and for
@@ -33,8 +34,9 @@ Information:
 - `-l` gives the language that you expect, as an IETF tag (`en`, `pt-BR`, `es-419`). trakit then
   accepts only a language that agrees with it. Use it when the container already has a language tag for
   the track. See [Expected language](#expected-language).
+- trakit rejects an invalid `-l` or `-t` value with an error message and exit code 2.
 - `-y` needs the `yaml` extra: `pip install "trakit[yaml]"`.
-- `--debug` prints the rebulk matches. Add its output to a bug report.
+- `--debug` prints the trakit version and the rebulk matches to stderr. Add its output to a bug report.
 
 ## Input types
 
@@ -50,7 +52,6 @@ has language names in many languages, country names, and codec words. `docs/matc
 
 ```
 $ trakit -t filename "movie.pt-BR.cc.commentary.srt"
-...
 {
   "language": "pt-BR",
   "closed_caption": true,
@@ -60,20 +61,25 @@ $ trakit -t filename "movie.pt-BR.cc.commentary.srt"
 
 ## Output
 
-trakit prints two header lines, then the result as JSON. The second header line has the trakit version.
-With `-y`, the result is YAML, and the `Parsing:` line is not there.
+trakit writes the result to stdout as JSON. With `-y`, the result is YAML. Messages and errors go to stderr.
+So you can send the result to another program, for example [jq](https://jqlang.org/), or to a file:
+
+```bash
+trakit "Português (Brasil)" | jq -r .language
+trakit -y "Português (Brasil)" > track.yml
+```
+
+The output to a pipe or a file is always UTF-8. The exit code is 1 when trakit cannot write the result, for
+example when the other program closes the pipe.
 
 ```
 $ trakit "British English (SDH) (PGS)"
-Parsing: British English (SDH) (PGS)
-trakit <version> found:
 {
   "language": "en-GB",
   "hearing_impaired": true
 }
 
 $ trakit -y "British English (SDH) (PGS)"
-trakit <version> found:
 British English (SDH) (PGS):
   language: en-GB
   hearing_impaired: true
@@ -98,14 +104,12 @@ expect with `-l`:
 
 ```
 $ trakit "Commentary by director John Français (EU) (English PGS)"
-...
 {
   "commentary": true,
   "language": "fr"
 }
 
 $ trakit -l en "Commentary by director John Français (EU) (English PGS)"
-...
 {
   "commentary": true,
   "language": "en"
