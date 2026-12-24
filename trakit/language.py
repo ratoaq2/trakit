@@ -153,6 +153,12 @@ class LanguageFinder:
         return None
 
     def _find_implicit_language(self, combinations: list[list[Match]]) -> Match | None:
+        # a region (Latin) wins over the other words that imply a language: US Latin is es-419
+        for c in combinations:
+            region = self.regions.get(to_sentence(c), '')
+            if region in self.implicit:
+                return to_match(c, Language.fromietf(self.implicit[region]))
+
         for c in combinations:
             sentence = to_sentence(c)
             if sentence in self.implicit:
@@ -161,11 +167,6 @@ class LanguageFinder:
                 if sentence.islower() and sentence == _alpha2(lang):
                     lang = Language(lang.alpha3)
                 return to_match(c, lang)
-
-            region = self._find_region(sentence)
-            if region and region.value.code in self.implicit:
-                lang = Language.fromietf(self.implicit[region.value.code])
-                return Match(region.start, region.end, value=lang, input_string=region.input_string)
 
             try:
                 country = Country.fromguess(sentence)
@@ -207,24 +208,45 @@ class LanguageFinder:
 
         value = blank_release_names(value)
         value = blank_technical_terms(value)
+        return self._find_track_language(value, context)
+
+    def _find_track_language(self, value: str, context: Context) -> Match | None:
         all_words = to_words(value, predicate=self.accept_word)
-        combinations = to_combinations(all_words, self.language_max_words)
-        implicit_lang = self._find_implicit_language(combinations)
-        implicit_accepted = implicit_lang and context.accept(implicit_lang.value)
+        implicit_lang = self._find_implicit_language(to_combinations(all_words, self.language_max_words))
+        if implicit_lang is None:
+            return self._find_explicit_language(value, context)
 
-        if (
-            implicit_lang is not None
-            and implicit_accepted
-            and implicit_lang.value.script
-            and implicit_lang.value.script.code.isnumeric()
-        ):
+        if not context.accept(implicit_lang.value):
+            # first without the rejected word: Latin - English Signs can be en
+            # then with it, because it can be a part of the expected language: French (Canada) is fr-CA
+            # last, try the next implicit word: VFF / VFQ can be fr-CA
+            blanked = blank_match(implicit_lang)
+            return (
+                self._find_explicit_language(blanked, context)
+                or self._find_explicit_language(value, context)
+                or self._find_track_language(blanked, context)
+            )
+
+        # a numeric script is a region: Latin is 419
+        if implicit_lang.value.script and implicit_lang.value.script.code.isnumeric():
+            # a different language in the title wins: Serbian (Latin) is sr
+            # a second Latin is not the language Latin: Latin American (Latin America) is es-419
+            other_lang = self._find_explicit_language(blank_match(implicit_lang), context)
+            if other_lang and other_lang.value.alpha3 not in (implicit_lang.value.alpha3, 'lat'):
+                return other_lang
+
             return implicit_lang
-        elif implicit_lang and not implicit_accepted:
-            value = blank_match(implicit_lang)
-            all_words = to_words(value, predicate=self.accept_word)
-            combinations = to_combinations(all_words, self.language_max_words)
 
-        for c in combinations:
+        explicit_lang = self._find_explicit_language(value, context)
+        # an explicit language with no country or script is less precise: Français VFQ is fr-CA
+        if explicit_lang is None or explicit_lang.value == Language(implicit_lang.value.alpha3):
+            return implicit_lang
+
+        return explicit_lang
+
+    def _find_explicit_language(self, value: str, context: Context) -> Match | None:
+        all_words = to_words(value, predicate=self.accept_word)
+        for c in to_combinations(all_words, self.language_max_words):
             # "Non-English" is not English
             i = all_words.index(c[0])
             if i and all_words[i - 1].value.lower() == 'non':
@@ -266,20 +288,8 @@ class LanguageFinder:
                     lang = Language(lang.alpha3, country=lang.country, script=script.value)
                     break
 
-            if (
-                implicit_lang is not None
-                and implicit_accepted
-                and implicit_lang.value.alpha3 == lang.alpha3
-                and not lang.country
-                and not lang.script
-            ):
-                return implicit_lang
-
             if context.accept(lang):
                 return to_match(c, lang)
-
-        if implicit_accepted:
-            return implicit_lang
 
         return None
 

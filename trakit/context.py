@@ -17,7 +17,7 @@ class Context(dict[str, typing.Any]):
             return True
         if self.expected_language.alpha3 != lang.alpha3:
             return False
-        if self.expected_language.script and self.expected_language != lang.script:
+        if self.expected_language.script and self.expected_language.script != lang.script:
             return False
 
-        return not self.expected_language.country or self.expected_language == lang.country
+        return not self.expected_language.country or self.expected_language.country == lang.country

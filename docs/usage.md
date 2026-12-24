@@ -112,6 +112,10 @@ $ trakit -l en "Commentary by director John Français (EU) (English PGS)"
 }
 ```
 
+When the expected language has a country, a script, or a region, trakit accepts only a guess that has the
+same one. With `-l pt-BR`, `Português (Brasil)` gives `pt-BR`, but `Português` gives no language. With
+`-l pt`, the first title gives `pt-BR` and the second title gives `pt`.
+
 ## Python API
 
 ```python
