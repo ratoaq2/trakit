@@ -45,7 +45,8 @@ search cannot remove the code and continue to the next word.
 ## Countries and regions
 
 After the language, `find_language` looks for a country or a region in the other words of the title. It
-tries the largest group of words first. For each group, it applies these rules in order:
+tries the largest groups of words first, then each single word. It skips the other sizes, because the
+largest groups include them. For each group, it applies these rules in order:
 
 1. A code in `language-regions` for this language is a region. The case must be the same. `Spanish (LA)`
    gives `es-419`. `Español (la versión original)` gives `es`.
