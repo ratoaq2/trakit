@@ -259,7 +259,12 @@ class LanguageFinder:
 
             match_lang = to_match(c, lang)
             remaining_sentence = blank_match(match_lang)
-            for combination in to_combinations(to_words(remaining_sentence), self.country_max_words):
+            combinations = to_combinations(to_words(remaining_sentence), self.country_max_words)
+            for combination in combinations:
+                # the largest combinations include the smaller ones, only the lower-case code needs a single word
+                if len(combination) not in (1, len(combinations[0])):
+                    continue
+
                 sentence = to_sentence(combination)
                 # a code that is a region only for this language, with the exact case (LA after Spanish)
                 regions = self.language_regions.get(lang.alpha3, {})
