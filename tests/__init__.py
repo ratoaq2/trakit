@@ -15,3 +15,7 @@ def parameters_from_yaml(test_filename: str, test_name: str | None = None) -> li
     data = read_yaml(yml_file)
 
     return list(data.items())
+
+
+def to_text(guess: typing.Mapping[typing.Any, typing.Any]) -> dict[str, typing.Any]:
+    return {k: str(v) if k == 'language' else v for k, v in guess.items()}

@@ -7,7 +7,7 @@ import typing
 import pytest
 import yaml
 
-from tests import parameters_from_yaml
+from tests import parameters_from_yaml, to_text
 from trakit import __version__
 from trakit.__main__ import execute
 
@@ -35,7 +35,7 @@ def test_main(name: str, data: typing.Mapping[str, typing.Any]) -> None:
     actual = execute(args)
 
     # then
-    assert actual == expected
+    assert to_text(actual) == expected
 
 
 def test_json_output_has_only_data() -> None:
