@@ -7,6 +7,8 @@ from urllib.request import urlretrieve
 from babelfish import Country, Language, LanguageReverseError
 from unidecode import unidecode
 
+from trakit.region import get_region
+
 CUR_PATH = os.path.dirname(__file__)
 GENERATED_PATH = os.path.join(CUR_PATH, 'generated')
 DOWNLOADED_PATH = os.path.join(CUR_PATH, 'downloaded')
@@ -56,7 +58,7 @@ class ConfigGenerator:
         self, country: Country, name: str, country_synonyms: dict[str, str], dup_country_syns: dict[str, list[str]]
     ) -> None:
         name = suppress_re.sub('', name)
-        if name.upper() == country.name:
+        if name.upper() == country.name.upper():
             return
         if name in country_synonyms and country_synonyms[name] != country.alpha2:
             self.register_duplicate(name, country_synonyms[name], country.alpha2, dup_country_syns)
@@ -104,7 +106,7 @@ class ConfigGenerator:
             if c:
                 for name in self.to_unique_values([c]):
                     self.register_country_synonym(language.country, name, country_synonyms, dup_country_syns)
-            lang_code = str(language) if language.script else language.alpha3
+            lang_code = str(language) if language.script or get_region(language) else language.alpha3
             for name in self.to_unique_values([syn]):
                 name = suppress_re.sub('', name)
                 if name.lower() == language.name.lower():
