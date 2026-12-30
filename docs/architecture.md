@@ -18,5 +18,6 @@ same family as [GuessIt](https://github.com/guessit-io/guessit) and [KnowIt](htt
 | `trakit/patterns.py` | Configures the rebulk matcher: the rules and the patterns. See `docs/matching.md`. |
 | `trakit/words.py` | Word helpers: `to_words`, `to_combinations`, `to_sentence`, `blank_match`, and others. |
 | `trakit/language.py` | The language rules. They use babelfish. |
+| `trakit/region.py` | Reads and sets the region of a language. babelfish before 0.7 has no regions. |
 | `trakit/converters/` | rebulk adapters: `GuessCountryConverter` and `GuessLanguageConverter`. |
 | `trakit/data/config.json` | Generated data. See `docs/matching.md`, "Generated data". |

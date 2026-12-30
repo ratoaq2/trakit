@@ -1,3 +1,22 @@
 ? Commentary by director John Woo (EU) (Français PGS)
 : language: fr
   commentary: True
+
+# names that are also a language or a script
+? Iron Man Commentary
+: commentary: true
+
+? Commentary by Nora Ephron
+: commentary: true
+
+? French (Marc Dorcel)
+: language: fr
+
+? Spanish (Cuba)
+: language: es-CU
+
+? Chinese (MO)
+: language: zh-MO
+
+? Commentary with Mo Farah
+: commentary: true

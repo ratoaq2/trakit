@@ -2,6 +2,8 @@ import typing
 
 import babelfish
 
+from trakit.region import get_region
+
 
 class Context(dict[str, typing.Any]):
     def __init__(self, options: typing.Mapping[str, typing.Any] | None = None):
@@ -16,6 +18,8 @@ class Context(dict[str, typing.Any]):
         if self.expected_language is None:
             return True
         if self.expected_language.alpha3 != lang.alpha3:
+            return False
+        if get_region(self.expected_language) != get_region(lang) and get_region(self.expected_language):
             return False
         if self.expected_language.script and self.expected_language.script != lang.script:
             return False
