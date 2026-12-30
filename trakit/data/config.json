@@ -103,6 +103,7 @@
     "Curaçaoan": "CW",
     "Cypriot": "CY",
     "Czech": "CZ",
+    "Czechia": "CZ",
     "Côte dIvoire": "CI",
     "Danish": "DK",
     "Danmark": "DK",
@@ -1591,13 +1592,23 @@
   },
   "ignored": [
     "ad",
+    "bliss",
+    "boo",
     "cc",
     "dan",
     "day",
+    "gong",
     "gun",
+    "iron",
     "jordan",
+    "leke",
+    "male",
+    "marc",
+    "nora",
+    "seal",
     "the",
-    "to"
+    "to",
+    "toto"
   ],
   "implicit-languages": {
     "419": "es-419",

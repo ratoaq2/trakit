@@ -3,7 +3,6 @@ import typing
 from babelfish import (
     COUNTRIES,
     LANGUAGE_MATRIX,
-    SCRIPTS,
     Country,
     CountryReverseError,
     Language,
@@ -21,6 +20,7 @@ from trakit.config import Config
 from trakit.context import Context
 from trakit.converters.country import GuessCountryConverter
 from trakit.converters.language import GuessLanguageConverter
+from trakit.region import get_region, with_region
 from trakit.words import (
     blank_base_name_and_extension,
     blank_match,
@@ -33,11 +33,21 @@ from trakit.words import (
 )
 
 
+def _is_country(value: str) -> bool:
+    try:
+        return value.upper() in COUNTRIES or bool(Country.fromname(value))
+    except CountryReverseError:
+        return False
+
+
 def _convert(value: str) -> Language | None:
     try:
-        return Language.fromguess(value)
+        lang = Language.fromguess(value)
     except LanguageReverseError:
         return None
+
+    # a country wins over the other names of a language: Cuba is not Tsucuba
+    return None if lang.name.lower() != value.lower() and _is_country(value) else lang
 
 
 def _from_code(code: str) -> Language | None:
@@ -84,7 +94,6 @@ class LanguageFinder:
         for v in config.regions.keys():
             self.region_max_words = max(self.region_max_words, v.count(' '))
 
-        SCRIPTS['419'] = 'Latin America and the Caribbean'  # Until babelfish support UN.M49
         country_converters['guess'] = GuessCountryConverter(config.countries)
         language_converters['guess'] = GuessLanguageConverter(config.languages)
         self.regions = CaseInsensitiveDict(config.regions)
@@ -131,7 +140,7 @@ class LanguageFinder:
             return None
 
     def _find_script(self, value: str) -> Match | None:
-        combinations = to_combinations(to_words(value), self.script_max_words)
+        combinations = to_combinations(to_words(value, predicate=self.accept_word), self.script_max_words)
         for c in combinations:
             code = to_sentence(c)
             try:
@@ -145,10 +154,9 @@ class LanguageFinder:
         combinations = to_combinations(to_words(value), self.region_max_words)
         for c in combinations:
             code = to_sentence(c)
-            try:
-                return to_match(c, Script(self.regions.get(code, code)))
-            except ValueError:
-                continue
+            code = self.regions.get(code, code)
+            if code in self.regions.values():
+                return to_match(c, code)
 
         return None
 
@@ -227,8 +235,8 @@ class LanguageFinder:
                 or self._find_track_language(blanked, context)
             )
 
-        # a numeric script is a region: Latin is 419
-        if implicit_lang.value.script and implicit_lang.value.script.code.isnumeric():
+        # a region: Latin is 419
+        if get_region(implicit_lang.value):
             # a different language in the title wins: Serbian (Latin) is sr
             # a second Latin is not the language Latin: Latin American (Latin America) is es-419
             other_lang = self._find_explicit_language(blank_match(implicit_lang), context)
@@ -270,22 +278,19 @@ class LanguageFinder:
                 regions = self.language_regions.get(lang.alpha3, {})
                 language_region = next((regions[w.value] for w in combination if w.value in regions), None)
                 if language_region:
-                    lang = Language(lang.alpha3, country=lang.country, script=Script(language_region))
+                    lang = with_region(lang, language_region)
                     break
 
                 country = self._find_country(sentence) or self._find_lower_case_country(lang, combination)
                 if country:
-                    try:
-                        # discard country if value is actually the language name
-                        Language.fromguess(country.raw)
-                    except LanguageReverseError:
-                        if self._accept_country(lang, country, combination):
-                            lang = Language(lang.alpha3, country=country.value, script=lang.script)
+                    # discard country if value is actually the language name
+                    if _convert(country.raw or '') is None and self._accept_country(lang, country, combination):
+                        lang = Language(lang.alpha3, country=country.value, script=lang.script)
                     break
 
                 region = self._find_region(sentence)
                 if region:
-                    lang = Language(lang.alpha3, country=lang.country, script=region.value)
+                    lang = with_region(lang, region.value)
                     break
 
                 script = self._find_script(sentence)

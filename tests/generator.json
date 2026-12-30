@@ -6,13 +6,23 @@
   },
   "ignored_words": [
     "ad",
+    "bliss",
+    "boo",
     "cc",
     "dan",
     "day",
+    "gong",
     "gun",
+    "iron",
     "jordan",
+    "leke",
+    "male",
+    "marc",
+    "nora",
+    "seal",
     "the",
-    "to"
+    "to",
+    "toto"
   ],
   "bracket-tags": [
     "NF",
@@ -43,6 +53,7 @@
       "TF": "French"
     },
     "additional": {
+      "Czechia": "CZ",
       "Vietnam": "VN"
     }
   },
