@@ -528,7 +528,7 @@ wheels = [
 
 [[package]]
 name = "trakit"
-version = "0.7.2.dev0"
+version = "0.7.2"
 source = { editable = "." }
 dependencies = [
     { name = "babelfish" },
