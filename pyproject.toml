@@ -1,6 +1,6 @@
 [project]
 name = "trakit"
-version = "0.7.2"
+version = "0.7.3-dev"
 description = "Identify a track from its title"
 authors = [
     { name = "Rato" }
