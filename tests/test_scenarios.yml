@@ -5571,3 +5571,24 @@
 
 ? Português do Brasil
 : language: pt-BR
+
+? en-US
+: language: en-US
+
+? en (SDH)
+: hearing_impaired: true
+
+? Sous-titres en français
+: language: fr
+
+? Korean (KO)
+: language: ko
+
+? KO
+: {}
+
+? THA Forced
+: forced: true
+
+? Ewe
+: language: ee
