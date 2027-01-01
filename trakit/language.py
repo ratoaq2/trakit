@@ -52,10 +52,12 @@ def _convert(value: str) -> Language | None:
 
 def _from_code(code: str) -> Language | None:
     # only ISO 639-1 and ISO 639-2 codes, as Jellyfin: sdh and dts are ISO 639-3 codes
+    code = code.lower().replace('_', '-')
     for conv in (Language.fromietf, Language.fromalpha3b):
         try:
-            lang: Language = conv(code.lower().replace('_', '-'))
-            if lang.alpha3b:
+            lang: Language = conv(code)
+            # babelfish 0.7 also reads old codes: in for Indonesian
+            if code.split('-')[0] in (_alpha2(lang), lang.alpha3, lang.alpha3b):
                 return lang
         except (ValueError, LanguageReverseError, LanguageConvertError):
             continue
