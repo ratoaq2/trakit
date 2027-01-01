@@ -42,6 +42,13 @@ These rules are for track names. File names use other rules. See "File names".
 A flag code must be in the list because the country search stops at the first country. A rule after the
 search cannot remove the code and continue to the next word.
 
+## Names that are also a code
+
+Some rare languages have a name that is also the code of a common language. `En` is a language of Vietnam,
+and `en` is the code of English. Such a word is not a language name, in any case. trakit ignores it and
+reads the other words: `Sous-titres en français` gives `fr`, and `en-US` gives `en-US`. `KO` gives no
+language. A common language is a language with an ISO 639-1 code. So `Fur` is still a language name.
+
 ## Countries and regions
 
 After the language, `find_language` looks for a country or a region in the other words of the title. It

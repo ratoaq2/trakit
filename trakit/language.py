@@ -63,6 +63,12 @@ def _from_code(code: str) -> Language | None:
     return None
 
 
+def _is_code_of_other_language(value: str, lang: Language) -> bool:
+    # en is the code of English, not the language En of Vietnam. Only languages with an ISO 639-1 code are common
+    code = _from_code(value)
+    return code is not None and code.alpha3 != lang.alpha3 and _alpha2(code) is not None
+
+
 def _alpha2(lang: Language) -> str | None:
     try:
         alpha2: str = lang.alpha2
@@ -262,7 +268,7 @@ class LanguageFinder:
 
             language_sentence = to_sentence(c)
             lang: Language | None = _convert(language_sentence)
-            if lang is None:
+            if lang is None or _is_code_of_other_language(language_sentence, lang):
                 continue
 
             match_lang = to_match(c, lang)
