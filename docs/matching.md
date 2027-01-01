@@ -92,7 +92,8 @@ does. Track names are more noisy, so they use the rules above. File names use on
 3. Read the words from right to left. The first word that is a language code is the language.
 4. A language code is an IETF tag (`fr`, `pt-br`, `en-gb`, `zh-hans`, `es-419`, and `pt_BR` with `_` as
    `-`) or an ISO 639-2/B code (`fre`). The language must have an ISO 639-2 code. So `sdh`, `and`, and
-   `dts` (ISO 639-3 codes) are not a language.
+   `dts` (ISO 639-3 codes) are not a language. Old codes, such as `in` (Indonesian) and `iw` (Hebrew), are
+   not a language. `Lost.in.Translation.srt` gives no language.
 5. `hi` is Hindi only when no other language code comes before it. `movie.en.hi.srt` gives `en` with
    `hearing_impaired`.
 
