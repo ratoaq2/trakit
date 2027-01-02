@@ -27,7 +27,7 @@ joiner_re = re.compile(r' *[,/&+] *|[-_]|[.] *')
 
 
 class CodeReader:
-    """Decide which words of one title are codes. No other place decides it."""
+    """Decide which words of one title are codes."""
 
     def __init__(
         self,
@@ -38,8 +38,12 @@ class CodeReader:
         expected: Language | None,
     ):
         self.word_codes = config.word_codes
-        # with an expected language, the code is not ambiguous
-        self.ambiguous = config.ambiguous_codes if expected is None else frozenset[str]()
+        # the code of the expected language is not ambiguous
+        self.ambiguous = {
+            code
+            for code in config.ambiguous_codes
+            if expected is None or CODES.get(code.lower()) != Language(expected.alpha3)
+        }
         self.country_codes = config.implicit_countries
         self.value = value
         self.words = words
@@ -70,14 +74,13 @@ class CodeReader:
         # next to a normal word, only a clear code counts. The end of a compound does not: DTS-ES
         if not clear or self.gaps[i] == '-' and not left:
             return False
-        if not value.isupper():
-            return self.is_isolated(i, 0) or self.is_isolated(i, 1)
         # EN is a word in VOZ EN OFF, and a code in Full EN SRT
-        return left or right or not all(w.value.isupper() for w in self.words[i - 1 : i + 2])
+        in_upper_case = all(w.value.isupper() for w in self.words[i - 1 : i + 2])
+        return left or right or value.isupper() and not in_upper_case
 
     def is_clear(self, value: str) -> bool:
-        """EN, eng, and Ger are clear. NO is also a word, and en and En can be a word."""
-        return (value.isupper() or len(value) == 3) and self._is_known(value) and value.upper() not in self.word_codes
+        """Is this code clear? EN, eng, and Ger are. NO is also a word, and en and En can be a word."""
+        return (value.isupper() or len(value) == 3) and value.upper() not in self.word_codes
 
     def in_brackets(self, start: int, end: int) -> bool:
         before, after = self.gaps[start].rstrip(), self.gaps[end].lstrip()

@@ -7,7 +7,8 @@ in `pyproject.toml`.
 - Type the test fixture data with a `typing.TypedDict`, not with a loose `Mapping[str, str | int]`. See
   `WordFixture` in `tests/test_words.py`.
 - Use `typing.Any` only at a real dynamic boundary: the JSON config load (`trakit/config.py`), the YAML
-  fixture load, and the loose types of rebulk (`Match`, `Rebulk`). Do not use it to skip a type.
+  fixture load, the rows of babelfish (`trakit/codes.py`), and the loose types of rebulk (`Match`,
+  `Rebulk`). Do not use it to skip a type.
 
 ## The `type: ignore` comments
 

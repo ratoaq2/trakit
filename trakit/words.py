@@ -7,8 +7,10 @@ _sep = re.escape(''.join(seps))
 # 5.1 is one word
 word_re = re.compile(rf'(?:[^{_sep}]|(?<=\d)\.(?=\d))+')
 release_name_re = re.compile(r'[^\.\s]+(?:\.[^\.\s]+){2,}')
-# Non-English is not English, and Non-US is not the country US. Hi-Fi is not Hindi
-negated_word_re = re.compile(rf'(?<![^{_sep}])(?:non[{_sep}]+[^{_sep}]+|(?:hi|lo)-fi(?![^{_sep}]))', re.IGNORECASE)
+# Non-English is not English, and Non-US is not the country US. Hi-Fi is not Hindi, and HE-AACv2 is not Hebrew
+negated_word_re = re.compile(
+    rf'(?<![^{_sep}])(?:non[{_sep}]+[^{_sep}]+|(?:hi|lo)-fi(?![^{_sep}])|he[{_sep}]aac)', re.IGNORECASE
+)
 
 
 class Word(typing.NamedTuple):

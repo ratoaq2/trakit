@@ -77,6 +77,7 @@ class TitleReader:
         self.expected = expected
         self.tags = list(self._find_tags())
         # the words of a tag, a country, or a region: CA in EN (CA) is not a second language
+        # _complete adds words while find_languages runs, also when the caller rejects the language
         self.used = {i for tag in self.tags for i in range(tag.start, tag.end)}
         self.groups = [g for g in to_groups(self.words, names.max_words) if g[2].lower() not in self.config.ignored]
         self.by_name = list(self._find_names())
@@ -122,7 +123,7 @@ class TitleReader:
         # en-FR is a tag, but EN-FR is two languages
         standard = code.islower() and all(len(s) != 2 or s.isupper() for s in subtags)
         # no-no can be two words
-        clear = self.codes.is_clear(code) or code.islower() and code.upper() not in self.config.word_codes
+        clear = code.upper() not in self.config.word_codes
         alone = len(self.words) == end - start or self.codes.in_brackets(start, end)
         if code.isupper():
             alone = alone or self.codes.is_open(start, 0) and self.codes.is_open(end - 1, 1)
@@ -134,7 +135,8 @@ class TitleReader:
             region = self.config.language_regions.get(lang.alpha3, {}).get(subtag.upper(), subtag)
             if region in self.names.regions.values():
                 lang = with_region(lang, region)
-            elif subtag.capitalize() in SCRIPTS:
+            # Thai is the language, not the script
+            elif subtag.capitalize() in SCRIPTS and subtag.lower() not in self.names.languages:
                 lang = Language(lang.alpha3, country=lang.country, script=Script(subtag.capitalize()))
             elif country and (standard or self.names.is_official(lang, country)):
                 lang = Language(lang.alpha3, country=country, script=lang.script)
@@ -148,8 +150,9 @@ class TitleReader:
             name = text.lower()
             # Latin is usually the region, not the language of Rome
             is_implied = name in self.names.implied or name in self.names.implied_regions
-            if name in self.names.languages and (not is_implied or self.expected is not None):
-                yield Candidate(start, end, self.names.languages[name])
+            lang = self.names.languages.get(name)
+            if lang is not None and (not is_implied or self._is_expected(lang)):
+                yield Candidate(start, end, lang)
 
     def _find_codes(self) -> typing.Iterator[Candidate]:
         for i, word in enumerate(self.words):
@@ -158,9 +161,12 @@ class TitleReader:
                 continue
 
             found = Candidate(i, i + 1, lang)
-            is_language = self._is_language_code(word.value) or self.expected is not None
+            is_language = self._is_language_code(word.value) or self._is_expected(lang)
             if is_language and self.codes.is_code(i) or self._has_country_in_brackets(found):
                 yield found
+
+    def _is_expected(self, lang: Language) -> bool:
+        return self.expected is not None and self.expected.alpha3 == lang.alpha3
 
     def _is_language_code(self, text: str) -> bool:
         # CA is usually Canada, not Catalan
@@ -190,6 +196,7 @@ class TitleReader:
         """Yield the language with the country, the region, or the script of the other words, then alone."""
         lang = found.lang
         if lang != Language(lang.alpha3):
+            self.used.update(range(found.start, found.end))
             yield found
             return
 
@@ -199,6 +206,7 @@ class TitleReader:
         for start, end, text in others:
             country = self._read_country(found, start, end, text)
             if text in regions:
+                self.used.update(range(start, end))
                 yield _extend(found, start, end, with_region(lang, regions[text]))
             elif country:
                 self.used.update(range(start, end))
@@ -226,6 +234,9 @@ class TitleReader:
     def _belongs_to(self, found: Candidate, start: int, end: int) -> bool:
         """The language before these words is their owner. With no language before them, it is the one after them."""
         if not (end <= found.start or start >= found.end) or not self._is_free(start, end):
+            return False
+        # American in Latin American is not the country
+        if any(region.start < start < region.end for region in self.by_region):
             return False
 
         others = [o for o in self.languages if o.end <= found.start or o.start >= found.end]

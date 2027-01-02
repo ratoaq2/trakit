@@ -37,8 +37,9 @@ evidence. The first one that agrees with the expected language is the result.
 | 4 | A word or a country that implies a language (`implicit-languages`) | `VFQ` gives `fr-CA`, `US` gives `en-US` |
 | 5 | The name of a rare language, only when it is the full title | `Venetian` gives `vec` |
 
-In each step, the first one from the left wins. `EN/FR` and `EN, DE, FR` give `en`. For names, the longest name wins:
-`Norwegian Bokmål` gives `nb`. In step 4, a region wins over the other words: `US Latin` gives `es-419`.
+In each step, the first one from the left wins. `EN/FR` and `EN, DE, FR` give `en`. For names, the longest name in
+the title wins, then the first one: `Norwegian Bokmål` gives `nb`. In step 4, a region wins over the other words:
+`US Latin` gives `es-419`.
 
 `Latin` is usually the region, so it gives `es-419`. Only with the expected language `la`, it is the language Latin.
 
@@ -71,7 +72,7 @@ are not codes. The country codes in `implicit-languages` (`US`, `BR`) use the sa
    does not count in these places:
    - between two words in upper case: `VOZ EN OFF`
    - after a hyphen and a normal word: `DTS-ES`
-   - not in upper case, when neither side has a title end or a separator: `the eng subs`
+   - not in upper case, when neither side has one of the things in rule 2: `the eng subs`. `Audio eng 5.1` gives `en`
 
 In a longer title, these words are not a code. An official country in brackets is the only exception, see "Countries,
 regions, and scripts".
@@ -88,13 +89,17 @@ Two lists have exceptions. The codes of ISO 639 limit the size of both lists:
   case does not matter.
 - `ambiguous-codes` has the codes that usually have a different meaning in this case. They never count, also when they
   are the full title, but see `HI (IN)` in the next sections. `KR` and `CH` are usually a country, `HI` is a flag,
-  `SD` is a format, `VO` is "version originale", and `eu` can be Europe. But `kr` is Kanuri, and `hi` is Hindi. With
-  an expected language, they count.
+  `SD` is a format, `VO` is "version originale", `ch` is the channels (`5.1 ch`), and `eu` can be Europe. But `kr` is
+  Kanuri, and `hi` is Hindi. A code counts when it is the code of the expected language.
 
 Known limits:
 
 - A title fully in upper case shows less. `EL CAMINO` gives `el`, because it has the same form as `EN AUDIO`.
 - The codes in `word-codes` need a clean title. `NO Stereo` gives nothing.
+- A code between two normal words can be a word. `PGS ENG FULL` and `Sub Eng Full` give nothing, the same as
+  `VOZ EN OFF`.
+- After a language name, a country code that is not in upper case needs brackets. `Portuguese Br` gives
+  `pt`, and `Portuguese (Br)` gives `pt-BR`.
 
 ## Language tags
 
@@ -105,8 +110,9 @@ A language tag is the language with its country, region, or script: `en-CA`, `en
   valid country. `en-CH` gives `en-CH`, also when English is not official in Switzerland.
 - In another case, it is a tag only when the language is official in the country (`country-languages`). `EN-US`
   gives `en-US`, and `EN-FR` is a list of two languages.
-- In a longer title, a tag in lower case with a code from `word-codes` counts only in brackets, because `no-no` can be
-  words. `pt-br subs` gives `pt-BR`. In upper case, such a tag must stand alone: `IT-IT SDH`.
+- In a longer title, a code from `word-codes` has a stricter rule, because `no-no` can be words. If the tag is not in the
+  standard form, it counts only in brackets. In upper case, it can also stand alone: `IT-IT SDH`. The other codes count
+  in any case: `pt-br subs`, `Pt-Br Forced`.
 - A word in `ignored` is never the country. `en-CC` gives `en` with `closed_caption`.
 - A code in `language-regions` is a region, in any case. `es-LA` gives `es-419`.
 
@@ -119,7 +125,8 @@ rules are the same for `English (CA)`, `EN (CA) HI`, and `EN CA SDH`.
 
 Each country, region, or script belongs to only one language: the language before it. So `English / French (Canada)` and
 `FR (CA) / English` give `en`. With no language before it, it belongs to the language after it. A country name directly
-before a language also belongs to that language: `English / Canadian French` gives `en`.
+before a language also belongs to that language: `English / Canadian French` gives `en`. A word inside a region name is
+not a country: `English, Latin American` gives `en`.
 
 1. A region name (`regions`): `Spanish (Latin American)` gives `es-419`.
 2. A code in `language-regions` for this language, with the same case, or a country. `Spanish (LA)` gives `es-419`.
@@ -156,8 +163,8 @@ A region does not win over a different language: `Serbian (Latin)` gives `sr`.
 Before it looks for a language in a track name, trakit blanks these words:
 
 1. The release names (`blank_release_names` in `trakit/words.py`).
-2. The word after `Non`, and `Hi-Fi` (`negated_word_re` in `trakit/words.py`). `Non-English Parts` and `Non-US` give no
-   language, and `Non-English Parts (English)` gives `en`.
+2. `Hi-Fi`, `HE-AAC`, and `Non` with the word after it (`negated_word_re` in `trakit/words.py`). `Non-English Parts` and
+   `Non-US` give no language, and `Non-English Parts (English)` gives `en`.
 
 A release name has 3 or more parts with `.` between them and no space: `Some.Film.2021.1080p`.
 
@@ -175,7 +182,7 @@ does. Track names are more noisy, so they use the rules above. File names use on
 2. Split the rest on `.` and space. `pt-br` and `pt_BR` stay one word.
 3. Read the words from right to left. The first word that is a language code is the language.
 4. A language code is an IETF tag (`fr`, `pt-br`, `en-gb`, `zh-hans`, `es-419`, and `pt_BR` with `_` as
-   `-`) or an ISO 639-2/B code (`fre`). The language must have an ISO 639-2 code. So `sdh`, `and`, and
+   `-`) or an ISO 639-2 code (`fre` or `fra`). The language must have an ISO 639-2 code. So `sdh`, `and`, and
    `dts` (ISO 639-3 codes) are not a language. Old codes, such as `in` (Indonesian) and `iw` (Hebrew), are
    not a language. `Lost.in.Translation.srt` gives no language. `und`, `mul`, `mis`, and `zxx` count.
 5. `hi` is Hindi only when no other language code comes before it. `movie.en.hi.srt` gives `en` with
@@ -194,7 +201,8 @@ bracket tags, the ambiguous codes, the word codes, and the ignored words. It is 
 
 To change it:
 
-1. Update `tests/generator.json`, or the sources that it reads:
+1. Update `tests/generator.json`, or the sources that it reads. babelfish 0.7 has new names for some countries and
+   languages, so the old names (`Turkey`, `Nyanja`) are in the `additional` lists. The sources are:
    [mledoze/countries](https://github.com/mledoze/countries),
    [mozilla/language-mapping-list](https://github.com/mozilla/language-mapping-list), and the CLDR
    [territoryInfo.json](https://github.com/unicode-org/cldr-json) (only the languages with an
