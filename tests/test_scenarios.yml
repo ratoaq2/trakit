@@ -4791,6 +4791,19 @@
 ? VFQ (Français AC3 5.1)
 : language: fr-CA
 
+? French VFQ
+: language: fr-CA
+
+? French (VFF) Forced
+: language: fr-FR
+  forced: true
+
+? fr VFQ
+: language: fr-CA
+
+? French (US)
+: language: fr
+
 ? Vietnam
 : language: vi
 
