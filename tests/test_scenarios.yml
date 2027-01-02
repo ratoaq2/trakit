@@ -6923,13 +6923,13 @@
 : language: zh-Hans
 
 ? zh-Hans-CN
-: language: zh-CN-Hans
+: language: zh-Hans-CN
 
 ? zh-Hant-TW
-: language: zh-TW-Hant
+: language: zh-Hant-TW
 
 ? zh-Hant-HK
-: language: zh-HK-Hant
+: language: zh-Hant-HK
 
 ? sr-Latn
 : language: sr-Latn
@@ -6938,7 +6938,7 @@
 : language: sr-Cyrl
 
 ? sr-Latn-RS
-: language: sr-RS-Latn
+: language: sr-Latn-RS
 
 ? ZH (Simplified)
 : language: zh-Hans
@@ -7001,7 +7001,7 @@
 : language: es-419
 
 ? zh-TW-Hant
-: language: zh-TW-Hant
+: language: zh-Hant-TW
 
 ? EN-FR
 : language: en
@@ -7397,7 +7397,7 @@
   hearing_impaired: true
 
 ? zh-Hant-TW (Forced)
-: language: zh-TW-Hant
+: language: zh-Hant-TW
   forced: true
 
 ? ZH-HANS Forced
@@ -8639,7 +8639,7 @@
 : language: bo
 
 ? ch
-: language: ch
+: {}
 
 ? co
 : language: co
@@ -10111,3 +10111,189 @@
 
 ? Korean (KO)
 : language: ko
+
+? Audio eng 5.1
+: language: en
+
+? DTS-HD MA Eng 5.1
+: language: en
+
+? Subtitles ger SDH
+: language: de
+  hearing_impaired: true
+
+? DTS-HD HR 5.1
+: {}
+
+? DTS-HD HR 5.1 ENG
+: language: en
+
+? VFF DTS-HD HR 5.1
+: language: fr-FR
+
+? HR SDH
+: language: hr
+  hearing_impaired: true
+
+? 5.1 ch
+: {}
+
+? AC3 - 6 ch
+: {}
+
+? SME
+: {}
+
+? Sous-titres SME
+: {}
+
+? sme
+: language: se
+
+? Kat Ellinger Commentary
+: commentary: true
+
+? "Commentary: Kat Ellinger"
+: commentary: true
+
+? Ava DuVernay Commentary
+: commentary: true
+
+? KAT SDH
+: language: ka
+  hearing_impaired: true
+
+? EN-US AUDIO
+: language: en-US
+
+? (no-no) subs
+: language: no-NO
+
+? IT-IT subs
+: {}
+
+? Japan/FR
+: language: fr-FR
+
+? English / Norwegian Bokmål
+: language: nb
+
+? HE-AACv2
+: {}
+
+? HE-AACv2 ENG
+: language: en
+
+? Hebrew HE-AACv2
+: language: he
+
+? Commentary with Jon M. Chu
+: commentary: true
+
+? Satoshi Kon Commentary
+: commentary: true
+
+? Commentary by Dennis Lim
+: commentary: true
+
+? PGS ENG FULL
+: {}
+
+? Portuguese Br
+: language: pt
+
+? Legendas Pt-BR
+: language: pt-BR
+
+? Pt-Br Forced
+: language: pt-BR
+  forced: true
+
+? Zh-Hans Forced
+: language: zh-Hans
+  forced: true
+
+? La-La Land
+: {}
+
+? So-So Movie
+: {}
+
+? English, Latin American
+: language: en
+
+? Latin American Portuguese
+: language: pt
+
+? Iberian
+: {}
+
+? Iberian Portuguese
+: language: pt
+
+? EN-Thai
+: language: th
+
+? VO-Thai Full
+: language: th
+
+? FR CA EN
+: language: fr-CA
+
+? English HI (IN)
+: language: en-IN
+  hearing_impaired: true
+
+# common names and old names that not all versions of babelfish have
+? Turkish (Turkey)
+: language: tr-TR
+
+? Czech (Czech Republic)
+: language: cs-CZ
+
+? Portuguese (Cape Verde)
+: language: pt-CV
+
+? Nyanja
+: language: ny
+
+? Khmer
+: language: km
+
+? Punjabi (SDH)
+: language: pa
+  hearing_impaired: true
+
+? Pashto
+: language: ps
+
+? Farsi
+: language: fa
+
+? Nepali (Nepal)
+: language: ne-NP
+
+? Swahili (Kenya)
+: language: sw-KE
+
+? Flemish
+: language: nl
+
+? Dutch (Flemish)
+: language: nl
+
+? Uyghur
+: language: ug
+
+? Castellano
+: language: es
+
+? Castellano (Forzados)
+: language: es
+
+? 简体中文
+: language: zh-Hans
+
+? 繁體中文 (SDH)
+: language: zh-Hant
+  hearing_impaired: true

@@ -92,9 +92,15 @@
 ? "Audio: IT 2"
 : []
 
-# One side is not sufficient for a code that is not in upper case
+# One side is sufficient for a clear code
 ? AC3 eng subs
-: []
+: [eng]
+? Audio eng 5.1
+: [eng]
+? PGS eng SDH
+: [eng]
+? 1. IT
+: [IT]
 ? AC3-EN AUDIO
 : [EN]
 ? en  vivo

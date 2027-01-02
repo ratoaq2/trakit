@@ -784,3 +784,64 @@
 : options:
     expected_language: es
   language: es
+
+# The code of a different language does not take the country
+? Brazilian (HI)
+: options:
+    expected_language: pt-BR
+  language: pt-BR
+  hearing_impaired: true
+
+? American (HI)
+: options:
+    expected_language: en
+  language: en-US
+  hearing_impaired: true
+
+? American (CA)
+: options:
+    expected_language: en
+  language: en-US
+
+? VO (France)
+: options:
+    expected_language: fr
+  language: fr-FR
+
+? HI (IN)
+: options:
+    expected_language: hi
+  language: hi-IN
+
+? Spanish (LA)
+: options:
+    expected_language: la
+
+# Latin is the language only when it is the expected language
+? Serbian (Latin) (RS)
+: options:
+    expected_language: sr-RS
+  language: sr-RS
+
+? Spanish (Latin) MX
+: options:
+    expected_language: es-MX
+  language: es-MX
+
+? Latin American
+: options:
+    expected_language: en
+
+? English / Latin American
+: options:
+    expected_language: en
+  language: en
+
+? EN-Thai
+: options:
+    expected_language: th
+  language: th
+
+? Spanish [Latin American]
+: options:
+    expected_language: la
