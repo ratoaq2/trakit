@@ -11,7 +11,9 @@ class Config:
         if config:
             cfg.update(config)
 
-        self.ignored: set[str] = set(cfg.get('ignored', []))
+        self.ignored: set[str] = {word.lower() for word in cfg.get('ignored', [])}
+        self.ambiguous_codes: frozenset[str] = frozenset(cfg.get('ambiguous-codes', []))
+        self.word_codes: set[str] = {code.upper() for code in cfg.get('word-codes', [])}
         self.bracket_tags: set[str] = set(cfg.get('bracket-tags', []))
         self.countries: typing.Mapping[str, str] = cfg.get('countries', {})
         self.country_languages: typing.Mapping[str, list[str]] = cfg.get('country-languages', {})
@@ -20,3 +22,4 @@ class Config:
         self.regions: typing.Mapping[str, str] = cfg.get('regions', {})
         self.language_regions: typing.Mapping[str, typing.Mapping[str, str]] = cfg.get('language-regions', {})
         self.implicit_languages: typing.Mapping[str, str] = cfg.get('implicit-languages', {})
+        self.implicit_countries: set[str] = {name.lower() for name in self.implicit_languages if len(name) == 2}

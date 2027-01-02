@@ -1,0 +1,43 @@
+? Lektor PL
+: config: { word-codes: [pl] }
+  guess: {}
+
+? NO Stereo
+: config: { word-codes: [] }
+  guess: { language: 'no' }
+
+? EN 5.1
+: config: { ambiguous-codes: [EN] }
+  guess: {}
+
+? english
+: config: { ignored: [English] }
+  guess: {}
+
+? Audio inglese
+: config: { languages: { Inglese: eng } }
+  guess: { language: en }
+
+? Audio brasiliano
+: config: { languages: { Brasiliano: pt-BR } }
+  guess: { language: pt-BR }
+
+? French (Quebec)
+: config: { countries: { Quebec: CA } }
+  guess: { language: fr-CA }
+
+? Flemish
+: config: { implicit-languages: { Flemish: nl-BE } }
+  guess: { language: nl-BE }
+
+? por
+: config: { implicit-languages: { por: pt-BR } }
+  guess: { language: pt-BR }
+
+? English
+: config: { implicit-languages: { English: en-GB } }
+  guess: { language: en-GB }
+
+? Undefined
+: config: { languages: { Undefined: und } }
+  guess: { language: und }

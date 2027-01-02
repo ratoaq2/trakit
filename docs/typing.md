@@ -9,11 +9,10 @@ in `pyproject.toml`.
 - Use `typing.Any` only at a real dynamic boundary: the JSON config load (`trakit/config.py`), the YAML
   fixture load, and the loose types of rebulk (`Match`, `Rebulk`). Do not use it to skip a type.
 
-## The two `type: ignore`
+## The `type: ignore` comments
 
-`trakit/converters/` has two `# type: ignore[misc]`. They are necessary. The converters are subclasses of
-the babelfish classes `LanguageReverseConverter` and `CountryReverseConverter`. babelfish has no stubs, so
-mypy sees these base classes as `Any`. Do not add a new blanket ignore without the same level of reason.
+`trakit/region.py` has two `# type: ignore` comments. They are necessary, because babelfish has the class
+`Region` only from version 0.7. Do not add a new blanket ignore without the same level of reason.
 
 ## Libraries without stubs
 

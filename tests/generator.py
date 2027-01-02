@@ -130,6 +130,8 @@ class ConfigGenerator:
 
         return {
             'ignored': sorted([v for v in CONFIG['ignored_words']]),
+            'ambiguous-codes': CONFIG['ambiguous-codes'],
+            'word-codes': CONFIG['word-codes'],
             'bracket-tags': CONFIG['bracket-tags'],
             'countries': country_synonyms,
             'country-languages': self.country_languages,

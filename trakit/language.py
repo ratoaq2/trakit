@@ -1,318 +1,348 @@
+import re
 import typing
 
-from babelfish import (
-    COUNTRIES,
-    LANGUAGE_MATRIX,
-    Country,
-    CountryReverseError,
-    Language,
-    LanguageConvertError,
-    LanguageReverseError,
-    Script,
-    country_converters,
-    language_converters,
-)
-from babelfish.converters import CaseInsensitiveDict
+from babelfish import COUNTRIES, LANGUAGE_MATRIX, SCRIPTS, Country, Language, LanguageReverseError, Script
 from rebulk import Rebulk
-from rebulk.match import Match
 
+from trakit.codes import CODES, CodeReader
 from trakit.config import Config
 from trakit.context import Context
-from trakit.converters.country import GuessCountryConverter
-from trakit.converters.language import GuessLanguageConverter
-from trakit.region import get_region, with_region
+from trakit.region import with_region
 from trakit.words import (
     blank_base_name_and_extension,
-    blank_match,
+    blank_negated_words,
     blank_release_names,
-    blank_technical_terms,
-    to_combinations,
-    to_match,
-    to_sentence,
+    to_groups,
     to_words,
 )
 
-
-def _is_country(value: str) -> bool:
-    try:
-        return value.upper() in COUNTRIES or bool(Country.fromname(value))
-    except CountryReverseError:
-        return False
+filename_word_re = re.compile(r'[^ .]+')
 
 
-def _convert(value: str) -> Language | None:
-    try:
-        lang = Language.fromguess(value)
-    except LanguageReverseError:
-        return None
+class Candidate(typing.NamedTuple):
+    """The words that show a language (first index and end index), and the language."""
 
-    # a country wins over the other names of a language: Cuba is not Tsucuba
-    return None if lang.name.lower() != value.lower() and _is_country(value) else lang
+    start: int
+    end: int
+    lang: Language
 
 
-def _from_code(code: str) -> Language | None:
-    # only ISO 639-1 and ISO 639-2 codes, as Jellyfin: sdh and dts are ISO 639-3 codes
-    for conv in (Language.fromietf, Language.fromalpha3b):
-        try:
-            lang: Language = conv(code.lower().replace('_', '-'))
-            if lang.alpha3b:
-                return lang
-        except (ValueError, LanguageReverseError, LanguageConvertError):
-            continue
+class Names:
+    """The names of the languages and countries, in lower case."""
 
-    return None
+    def __init__(self, config: Config):
+        self.config = config
+        self.regions = {name.lower(): region for name, region in config.regions.items()}
+        self.scripts = {name.lower(): Script(code) for name, code in config.scripts.items()}
+
+        # words that imply a language: VFF is fr-FR, US is en-US, and Latin is es-419
+        self.implied = {name.lower(): _from_config(code) for name, code in config.implicit_languages.items()}
+        self.implied_regions = {name: self.implied[code] for name, code in self.regions.items() if code in self.implied}
+
+        # the name of a rare language can be a word, so it counts only alone: Kim, Toro. Standard Estonian is clear
+        self.rare = {
+            row.name.lower(): Language(row.alpha3) for row in LANGUAGE_MATRIX if not row.alpha3b and ' ' not in row.name
+        }
+        languages = {
+            row.name.lower(): Language(row.alpha3) for row in LANGUAGE_MATRIX if row.name.lower() not in self.rare
+        }
+        languages |= {name.lower(): _from_config(code) for name, code in config.languages.items()}
+        # the code of another language is not a name: ga is Irish, and Ga is also a language of Ghana
+        self.languages = {name: lang for name, lang in languages.items() if CODES.get(name, lang) == lang}
+
+        countries = {name.lower(): Country(code) for code, name in COUNTRIES.items()}
+        countries |= {code.lower(): Country(code) for code in COUNTRIES}
+        countries |= {name.lower(): Country(code) for name, code in config.countries.items()}
+        self.countries = {name: country for name, country in countries.items() if name not in self.languages}
+
+        # the name of a country implies the same language as its code: American is en-US
+        for name, country in self.countries.items():
+            if country.alpha2.lower() in self.implied:
+                self.implied.setdefault(name, self.implied[country.alpha2.lower()])
+
+        self.max_words = 1 + max(name.count(' ') for name in (*self.languages, *self.countries, *self.implied))
+
+    def is_official(self, lang: Language, country: Country) -> bool:
+        return lang.alpha3 in self.config.country_languages.get(country.alpha2, [])
 
 
-def _alpha2(lang: Language) -> str | None:
-    try:
-        alpha2: str = lang.alpha2
-        return alpha2
-    except LanguageConvertError:
-        return None
+class TitleReader:
+    """Find the languages of one title. The first language that the caller accepts is the best one."""
+
+    def __init__(self, names: Names, codes: CodeReader, expected: Language | None):
+        self.names = names
+        self.config = names.config
+        self.codes = codes
+        self.words = codes.words
+        self.expected = expected
+        self.tags = list(self._find_tags())
+        # the words of a tag, a country, or a region: CA in EN (CA) is not a second language
+        self.used = {i for tag in self.tags for i in range(tag.start, tag.end)}
+        self.groups = [g for g in to_groups(self.words, names.max_words) if g[2].lower() not in self.config.ignored]
+        self.by_name = list(self._find_names())
+        self.by_code = list(self._find_codes())
+        self.languages = [
+            found
+            for found in (*self.tags, *self.by_name, *self.by_code)
+            if self.words[found.start].value not in self.config.ambiguous_codes
+        ]
+        # a region wins over the other words that imply a language: US Latin is es-419
+        self.by_region = list(self._find_implied(names.implied_regions))
+        self.by_word = [*self.by_region, *self._find_implied(names.implied)]
+
+    def find_languages(self) -> typing.Iterator[Candidate]:
+        yield from self.tags
+        for found in (*self.by_name, *self.by_code, *self.by_word):
+            if self._is_free(found.start, found.end):
+                yield from self._complete(found)
+
+        title = ' '.join(w.value for w in self.words).lower()
+        if title in self.names.rare and title not in self.config.ignored:
+            yield Candidate(0, len(self.words), self.names.rare[title])
+
+    def _is_free(self, start: int, end: int) -> bool:
+        return self.used.isdisjoint(range(start, end))
+
+    def _find_tags(self) -> typing.Iterator[Candidate]:
+        end = 0
+        for start in range(len(self.words) - 1):
+            # the longest tag wins: zh-Hans-CN, then zh-Hans
+            for size in (3, 2):
+                lang = self._read_tag(start, start + size) if end <= start <= len(self.words) - size else None
+                if lang:
+                    end = start + size
+                    yield Candidate(start, end, lang)
+
+    def _read_tag(self, start: int, end: int) -> Language | None:
+        code, *subtags = [w.value for w in self.words[start:end]]
+        lang = CODES.get(code.lower())
+        if lang is None or any(gap not in ('-', '_') for gap in self.codes.gaps[start + 1 : end]):
+            return None
+
+        # en-FR is a tag, but EN-FR is two languages
+        standard = code.islower() and all(len(s) != 2 or s.isupper() for s in subtags)
+        # no-no can be two words
+        clear = self.codes.is_clear(code) or code.islower() and code.upper() not in self.config.word_codes
+        alone = len(self.words) == end - start or self.codes.in_brackets(start, end)
+        if code.isupper():
+            alone = alone or self.codes.is_open(start, 0) and self.codes.is_open(end - 1, 1)
+        if not (standard or clear or alone):
+            return None
+
+        for subtag in subtags:
+            country = self._get_country(subtag) if len(subtag) == 2 else None
+            region = self.config.language_regions.get(lang.alpha3, {}).get(subtag.upper(), subtag)
+            if region in self.names.regions.values():
+                lang = with_region(lang, region)
+            elif subtag.capitalize() in SCRIPTS:
+                lang = Language(lang.alpha3, country=lang.country, script=Script(subtag.capitalize()))
+            elif country and (standard or self.names.is_official(lang, country)):
+                lang = Language(lang.alpha3, country=country, script=lang.script)
+            else:
+                return None
+
+        return lang
+
+    def _find_names(self) -> typing.Iterator[Candidate]:
+        for start, end, text in self.groups:
+            name = text.lower()
+            # Latin is usually the region, not the language of Rome
+            is_implied = name in self.names.implied or name in self.names.implied_regions
+            if name in self.names.languages and (not is_implied or self.expected is not None):
+                yield Candidate(start, end, self.names.languages[name])
+
+    def _find_codes(self) -> typing.Iterator[Candidate]:
+        for i, word in enumerate(self.words):
+            lang = CODES.get(word.value.lower())
+            if lang is None or not self._is_free(i, i + 1):
+                continue
+
+            found = Candidate(i, i + 1, lang)
+            is_language = self._is_language_code(word.value) or self.expected is not None
+            if is_language and self.codes.is_code(i) or self._has_country_in_brackets(found):
+                yield found
+
+    def _is_language_code(self, text: str) -> bool:
+        # CA is usually Canada, not Catalan
+        lang = CODES.get(text.lower())
+        return lang is not None and self.names.implied.get(text.lower(), lang).alpha3 == lang.alpha3
+
+    def _has_country_in_brackets(self, found: Candidate) -> bool:
+        # HI is usually a flag, but HI (IN) is Hindi. No (Norway) is a word
+        code = self.words[found.start].value
+        if code.istitle() and code.upper() in self.config.word_codes:
+            return False
+        if found.end == len(self.words) or not self.codes.in_brackets(found.end, found.end + 1):
+            return False
+        country = self._read_country(found, found.end, found.end + 1, self.words[found.end].value)
+        return country is not None and self.names.is_official(found.lang, country)
+
+    def _find_implied(self, names: dict[str, Language]) -> typing.Iterator[Candidate]:
+        for start, end, text in self.groups:
+            lang = names.get(text.lower())
+            # FR is the country, but fr is the language
+            if lang is None or len(text) == 2 and text.islower() and CODES.get(text) == Language(lang.alpha3):
+                continue
+            if text.lower() not in self.config.implicit_countries or self.codes.is_code(start):
+                yield Candidate(start, end, lang)
+
+    def _complete(self, found: Candidate) -> typing.Iterator[Candidate]:
+        """Yield the language with the country, the region, or the script of the other words, then alone."""
+        lang = found.lang
+        if lang != Language(lang.alpha3):
+            yield found
+            return
+
+        others = [g for g in self.groups if self._belongs_to(found, g[0], g[1])]
+        regions = self.config.language_regions.get(lang.alpha3, {})
+        yield from self._find_precise(found, self.by_region)
+        for start, end, text in others:
+            country = self._read_country(found, start, end, text)
+            if text in regions:
+                yield _extend(found, start, end, with_region(lang, regions[text]))
+            elif country:
+                self.used.update(range(start, end))
+                yield _extend(found, start, end, Language(lang.alpha3, country=country))
+
+        for start, end, text in others:
+            script = self._read_script(found, start, end, text)
+            if script:
+                yield _extend(found, start, end, Language(lang.alpha3, script=script))
+
+        yield from self._find_precise(found, self.by_word)
+        yield found
+
+    def _find_precise(self, found: Candidate, implied: list[Candidate]) -> typing.Iterator[Candidate]:
+        # a more precise word for the same language: Français VFQ is fr-CA. In FR VFQ, the country of FR comes last
+        # the word can be a part of the name: Bahasa Indonesia
+        for other in sorted(implied, key=lambda o: o.start == found.start):
+            start, end, lang = other
+            is_same = lang.alpha3 == found.lang.alpha3 and lang != found.lang
+            is_inside = found.start <= start and end <= found.end
+            if is_same and (is_inside or self._belongs_to(found, start, end)):
+                self.used.update(range(start, end))
+                yield _extend(found, start, end, lang)
+
+    def _belongs_to(self, found: Candidate, start: int, end: int) -> bool:
+        """The language before these words is their owner. With no language before them, it is the one after them."""
+        if not (end <= found.start or start >= found.end) or not self._is_free(start, end):
+            return False
+
+        others = [o for o in self.languages if o.end <= found.start or o.start >= found.end]
+        owner = max((o for o in (found, *others) if o.end <= start), key=lambda o: o.start, default=None)
+        following = min((o for o in (found, *others) if o.start >= end), key=lambda o: o.start, default=None)
+        # English / Canadian French, but in FR CA EN the country comes after its language
+        is_adjacent = following and following.start == end and self.codes.gaps[end].isspace()
+        if owner is None or is_adjacent and len(self.words[start].value) > 2:
+            owner = following
+        return owner is not None and owner.lang.alpha3 == found.lang.alpha3
+
+    def _get_country(self, text: str) -> Country | None:
+        return None if text.lower() in self.config.ignored else self.names.countries.get(text.lower())
+
+    def _read_country(self, found: Candidate, start: int, end: int, text: str) -> Country | None:
+        """Return the country that these words add to the language."""
+        country = self._get_country(text)
+        if country is None:
+            return None
+
+        codes = self.codes
+        after = start == found.end and not codes.gaps[start].strip(' ([-_.')
+        before = end == found.start and not codes.gaps[end].strip(' -_.')
+        official = self.names.is_official(found.lang, country)
+        if len(text) > 2 or not text.isascii():
+            # the name of a country with another language can be a name of a person: John France (English)
+            alone = codes.is_isolated(start, 0) and codes.is_isolated(end - 1, 1)
+            return country if official or before or after or alone else None
+
+        # a release tag in square brackets is not a country: English [NF]
+        if not official or text in self.config.bracket_tags and codes.gaps[start].endswith('['):
+            return None
+        if not text.isupper():
+            # a country in French (ca), but not in Français (fr) and French [iT]
+            is_country = codes.in_brackets(start, end) and CODES.get(text.lower()) != found.lang
+            return country if is_country and text in (text.lower(), text.title()) else None
+        if self._is_listed(found, start, text):
+            return None
+        if before:
+            # GB English, but not IN ENGLISH
+            return country if start == 0 and not self.words[found.start].value.isupper() else None
+        return country if after or codes.is_apart(start, 0) and codes.is_apart(start, 1) else None
+
+    def _is_listed(self, found: Candidate, start: int, text: str) -> bool:
+        # SV - FI and Swedish, FI are two languages, but Swedish - FI is one language with its country
+        is_code = self.words[found.start].value.lower() in CODES
+        in_list = ',' in self.codes.gaps[start] or is_code and self.codes.is_isolated(start, 0)
+        # CH is usually Switzerland, not Chamorro
+        is_language = self._is_language_code(text) and text not in self.config.ambiguous_codes
+        return (
+            in_list
+            and is_language
+            and CODES[text.lower()] != found.lang
+            and not self.codes.in_brackets(start, start + 1)
+        )
+
+    def _read_script(self, found: Candidate, start: int, end: int, text: str) -> Script | None:
+        if text.lower() in self.names.scripts:
+            return self.names.scripts[text.lower()]
+        # the code of a script can be a word: A Winter's Tale (English)
+        alone = self.codes.is_open(start, 0) and self.codes.is_open(end - 1, 1)
+        is_script = text in SCRIPTS and text.isalpha() and text.lower() not in self.names.languages
+        return Script(text) if is_script and (alone or start == found.end) else None
 
 
-def _between(word: Match, *brackets: str) -> bool:
-    value = word.input_string or ''
-    return any(value[word.start - 1 : word.start] == b[0] and value[word.end : word.end + 1] == b[1] for b in brackets)
+def _extend(found: Candidate, start: int, end: int, lang: Language) -> Candidate:
+    # a flag after the country is next to the language: English (US) Signs
+    return Candidate(found.start, end if start == found.end else found.end, lang)
 
 
 class LanguageFinder:
-    def __init__(self, config: Config):
-        self.country_max_words = 1
-        for v in COUNTRIES.values():
-            self.country_max_words = max(self.country_max_words, v.count(' '))
-
-        self.language_max_words = 1
-        for v in LANGUAGE_MATRIX:
-            self.language_max_words = max(self.language_max_words, v.name.count(' '))
-
-        self.script_max_words = 1
-        for v in config.scripts.keys():
-            self.script_max_words = max(self.script_max_words, v.count(' '))
-
-        self.region_max_words = 1
-        for v in config.regions.keys():
-            self.region_max_words = max(self.region_max_words, v.count(' '))
-
-        country_converters['guess'] = GuessCountryConverter(config.countries)
-        language_converters['guess'] = GuessLanguageConverter(config.languages)
-        self.regions = CaseInsensitiveDict(config.regions)
-        self.language_regions = config.language_regions
-        self.scripts = CaseInsensitiveDict(config.scripts)
-        self.common_words = CaseInsensitiveDict(dict.fromkeys(config.ignored, 0))
-        self.implicit = CaseInsensitiveDict(config.implicit_languages)
-        self.country_languages = config.country_languages
-        self.bracket_tags = config.bracket_tags
-
-    def _find_country(self, value: str) -> Match | None:
-        combinations = to_combinations(to_words(value), self.country_max_words)
-        for c in combinations:
-            code = to_sentence(c)
-            try:
-                return to_match(c, Country.fromguess(code))
-            except CountryReverseError:
-                continue
-
-        return None
-
-    def _accept_country(self, lang: Language, country: Match, combination: list[Match]) -> bool:
-        # a country code (CR, NF) is a country only when the language is official there, a name always is
-        raw = country.raw or ''
-        code = len(raw) == 2 and raw.isascii()
-        if code and raw in self.bracket_tags:
-            # a release tag in square brackets (English [NF]) is not a country
-            if any(w.value == raw and _between(w, '[]') for w in combination):
-                return False
-        return not code or lang.alpha3 in self.country_languages.get(country.value.alpha2, [])
-
-    def _find_lower_case_country(self, lang: Language, combination: list[Match]) -> Match | None:
-        # a lower-case code in brackets (French (ca)) is a country, but not the code of the language (Français (fr))
-        if len(combination) != 1:
-            return None
-
-        code = combination[0].value
-        if len(code) != 2 or not code.islower() or code == _alpha2(lang) or not _between(combination[0], '()', '[]'):
-            return None
-
-        try:
-            return to_match(combination, Country(code.upper()))
-        except ValueError:
-            return None
-
-    def _find_script(self, value: str) -> Match | None:
-        combinations = to_combinations(to_words(value, predicate=self.accept_word), self.script_max_words)
-        for c in combinations:
-            code = to_sentence(c)
-            try:
-                return to_match(c, Script(self.scripts.get(code, code)))
-            except ValueError:
-                continue
-
-        return None
-
-    def _find_region(self, value: str) -> Match | None:
-        combinations = to_combinations(to_words(value), self.region_max_words)
-        for c in combinations:
-            code = to_sentence(c)
-            code = self.regions.get(code, code)
-            if code in self.regions.values():
-                return to_match(c, code)
-
-        return None
-
-    def _find_implicit_language(self, combinations: list[list[Match]]) -> Match | None:
-        # a region (Latin) wins over the other words that imply a language: US Latin is es-419
-        for c in combinations:
-            region = self.regions.get(to_sentence(c), '')
-            if region in self.implicit:
-                return to_match(c, Language.fromietf(self.implicit[region]))
-
-        for c in combinations:
-            sentence = to_sentence(c)
-            if sentence in self.implicit:
-                lang = Language.fromietf(self.implicit[sentence])
-                # a lower-case code of the language itself (fr, id) is the language, not the country
-                if sentence.islower() and sentence == _alpha2(lang):
-                    lang = Language(lang.alpha3)
-                return to_match(c, lang)
-
-            try:
-                country = Country.fromguess(sentence)
-                if country.alpha2 in self.implicit:
-                    lang = Language.fromietf(self.implicit[country.alpha2])
-                    if lang.name.lower() == sentence.lower():
-                        lang = Language.fromname(sentence)
-
-                    return to_match(c, lang)
-            except CountryReverseError:
-                pass
-
-        return None
-
-    def accept_word(self, string: str) -> bool:
-        return string.lower() not in self.common_words and not string.isnumeric()
-
-    def _find_filename_language(self, value: str, context: Context) -> Match | None:
-        # as Jellyfin, then subliminal: the last code before the extension, read from right to left
-        words = to_words(blank_base_name_and_extension(value), separators=frozenset(' .'))
-        hindi: Match | None = None
-        for word in reversed(words):
-            lang = _from_code(word.value)
-            if lang is None or not context.accept(lang):
-                continue
-
-            # hi is Hindi only when no other language comes before it
-            if word.value.lower() == 'hi':
-                hindi = hindi or to_match([word], lang)
-                continue
-
-            return to_match([word], lang)
-
-        return hindi
-
-    def find_language(self, value: str, context: Context) -> Match | None:
-        if context.type == 'filename':
-            return self._find_filename_language(value, context)
-
-        value = blank_release_names(value)
-        value = blank_technical_terms(value)
-        return self._find_track_language(value, context)
-
-    def _find_track_language(self, value: str, context: Context) -> Match | None:
-        all_words = to_words(value, predicate=self.accept_word)
-        implicit_lang = self._find_implicit_language(to_combinations(all_words, self.language_max_words))
-        if implicit_lang is None:
-            return self._find_explicit_language(value, context)
-
-        if not context.accept(implicit_lang.value):
-            # first without the rejected word: Latin - English Signs can be en
-            # then with it, because it can be a part of the expected language: French (Canada) is fr-CA
-            # last, try the next implicit word: VFF / VFQ can be fr-CA
-            blanked = blank_match(implicit_lang)
-            return (
-                self._find_explicit_language(blanked, context)
-                or self._find_explicit_language(value, context)
-                or self._find_track_language(blanked, context)
-            )
-
-        # a region: Latin is 419
-        if get_region(implicit_lang.value):
-            # a different language in the title wins: Serbian (Latin) is sr
-            # a second Latin is not the language Latin: Latin American (Latin America) is es-419
-            other_lang = self._find_explicit_language(blank_match(implicit_lang), context)
-            if other_lang and other_lang.value.alpha3 not in (implicit_lang.value.alpha3, 'lat'):
-                return other_lang
-
-            return implicit_lang
-
-        explicit_lang = self._find_explicit_language(value, context)
-        # an explicit language with no country or script is less precise: Français VFQ is fr-CA
-        if explicit_lang is None or explicit_lang.value == Language(implicit_lang.value.alpha3):
-            return implicit_lang
-
-        return explicit_lang
-
-    def _find_explicit_language(self, value: str, context: Context) -> Match | None:
-        all_words = to_words(value, predicate=self.accept_word)
-        for c in to_combinations(all_words, self.language_max_words):
-            # "Non-English" is not English
-            i = all_words.index(c[0])
-            if i and all_words[i - 1].value.lower() == 'non':
-                continue
-
-            language_sentence = to_sentence(c)
-            lang: Language | None = _convert(language_sentence)
-            if lang is None:
-                continue
-
-            match_lang = to_match(c, lang)
-            remaining_sentence = blank_match(match_lang)
-            combinations = to_combinations(to_words(remaining_sentence), self.country_max_words)
-            for combination in combinations:
-                # the largest combinations include the smaller ones, only the lower-case code needs a single word
-                if len(combination) not in (1, len(combinations[0])):
-                    continue
-
-                sentence = to_sentence(combination)
-                # a code that is a region only for this language, with the exact case (LA after Spanish)
-                regions = self.language_regions.get(lang.alpha3, {})
-                language_region = next((regions[w.value] for w in combination if w.value in regions), None)
-                if language_region:
-                    lang = with_region(lang, language_region)
-                    break
-
-                country = self._find_country(sentence) or self._find_lower_case_country(lang, combination)
-                if country:
-                    # discard country if value is actually the language name
-                    if _convert(country.raw or '') is None and self._accept_country(lang, country, combination):
-                        lang = Language(lang.alpha3, country=country.value, script=lang.script)
-                    break
-
-                region = self._find_region(sentence)
-                if region:
-                    lang = with_region(lang, region.value)
-                    break
-
-                script = self._find_script(sentence)
-                if script:
-                    lang = Language(lang.alpha3, country=lang.country, script=script.value)
-                    break
-
-            if context.accept(lang):
-                return to_match(c, lang)
-
-        return None
+    def __init__(self, config: Config, flags: Rebulk):
+        self.names = Names(config)
+        self.flags = flags
 
     def find(self, value: str, context: Context) -> tuple[int, int, dict[str, typing.Any]] | None:
-        match = self.find_language(value, context)
-        if match:
-            return match.start, match.end, {'value': match.value}
+        find = self._find_in_filename if context.type == 'filename' else self._find_in_title
+        return next(
+            ((start, end, {'value': lang}) for start, end, lang in find(value, context) if context.accept(lang)), None
+        )
 
+    def _find_in_title(self, value: str, context: Context) -> typing.Iterator[tuple[int, int, Language]]:
+        value = blank_negated_words(blank_release_names(value))
+        words = to_words(value)
+        if words:
+            expected = context.expected_language
+            codes = CodeReader(self.names.config, value, words, self.flags.matches, expected)
+            for start, end, lang in TitleReader(self.names, codes, expected).find_languages():
+                yield words[start].start, words[end - 1].end, lang
+
+    def _find_in_filename(self, value: str, context: Context) -> typing.Iterator[tuple[int, int, Language]]:
+        # as Jellyfin, then subliminal: the last code before the extension, read from right to left
+        words = to_words(blank_base_name_and_extension(value), filename_word_re)[::-1]
+        # hi is Hindi only when no other language comes before it
+        for word in sorted(words, key=lambda w: w.value.lower() == 'hi'):
+            lang = _from_tag(word.value.lower().replace('_', '-'))
+            if lang is not None:
+                yield word.start, word.end, lang
+
+
+def _from_config(code: str) -> Language:
+    lang: Language = Language(code) if len(code) == 3 else Language.fromietf(code)
+    return lang
+
+
+def _from_tag(tag: str) -> Language | None:
+    if tag in CODES:
+        return CODES[tag]
+
+    try:
+        lang: Language = Language.fromietf(tag)
+    except (ValueError, LanguageReverseError):
         return None
 
+    # babelfish 0.7 also reads old codes: in for Indonesian
+    return lang if tag.split('-')[0] in CODES or lang.scope == 'special' else None
 
-def language(config: Config) -> Rebulk:
-    rebulk = Rebulk()
-    rebulk.functional(LanguageFinder(config).find, name='language')
 
-    return rebulk
+def language(config: Config, flags: Rebulk) -> Rebulk:
+    return Rebulk().functional(LanguageFinder(config, flags).find, name='language')

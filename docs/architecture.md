@@ -16,8 +16,8 @@ same family as [GuessIt](https://github.com/guessit-io/guessit) and [KnowIt](htt
 | `trakit/config.py` | Loads `trakit/data/config.json`, and replaces its keys with the `TrakItApi(config)` mapping. |
 | `trakit/context.py` | `Context` for one call: the expected language and the input type (track name or file name). |
 | `trakit/patterns.py` | Configures the rebulk matcher: the rules and the patterns. See `docs/matching.md`. |
-| `trakit/words.py` | Word helpers: `to_words`, `to_combinations`, `to_sentence`, `blank_match`, and others. |
-| `trakit/language.py` | The language rules. They use babelfish. |
+| `trakit/words.py` | Splits a title into words and groups of words, and blanks the words that are never a language. |
+| `trakit/codes.py` | The ISO 639 codes, and `CodeReader`: is this word of a title a code or a normal word? |
+| `trakit/language.py` | The language rules: `Names` (from the config and babelfish), `TitleReader`, and `LanguageFinder`. |
 | `trakit/region.py` | Reads and sets the region of a language. babelfish before 0.7 has no regions. |
-| `trakit/converters/` | rebulk adapters: `GuessCountryConverter` and `GuessLanguageConverter`. |
 | `trakit/data/config.json` | Generated data. See `docs/matching.md`, "Generated data". |

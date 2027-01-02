@@ -1,0 +1,103 @@
+# The code is the full title
+? de
+: [de]
+? Ron
+: [Ron]
+? (new)
+: [new]
+? KR
+: []
+? sdh
+: []
+
+# A code stands alone: title end, separator, flag, or a word with a digit on each side. Or it is in brackets
+? IT AC3 5.1
+: [IT]
+? "Audio: IT"
+: [IT]
+? Subtitles (no) Full
+: ['no']
+? SDH NO
+: ['NO']
+? IT 2
+: []
+? IT (2017)
+: []
+? Audio/IT
+: []
+
+# The title has only codes, and one of them is not a word
+? en/fr
+: [en, fr]
+? NO/DA SDH
+: ['NO', DA]
+? IT IS
+: []
+
+# Next to a normal word, a code must be clear
+? EN AUDIO
+: [EN]
+? Lektor PL
+: [PL]
+? eng subs
+: [eng]
+? Ger DTS
+: [Ger]
+? NO AUDIO
+: []
+? en vivo
+: []
+? En Audio
+: []
+? the eng subs
+: []
+? Full EN SRT
+: [EN]
+? VOZ EN OFF
+: []
+? DTS-ES
+: []
+? EN-PGS
+: [EN]
+
+# commentary is a flag, and it is a normal word for a code that is also a word
+? en commentary
+: [en]
+? my commentary
+: []
+
+# The code of a language with no 2-letter code is a word
+? NEW SDH
+: []
+
+# These characters join two words
+? IT+Film
+: []
+? NO_SUBS
+: []
+? IT.Film
+: []
+? IT. Film
+: []
+
+# Numbers. 5.1 is not a number that belongs to a word
+? en 5.1
+: [en]
+? IT 5.1
+: [IT]
+? 2.0 - IT
+: [IT]
+? 2 IT
+: []
+? "Audio: IT 2"
+: []
+
+# One side is not sufficient for a code that is not in upper case
+? AC3 eng subs
+: []
+? AC3-EN AUDIO
+: [EN]
+? en  vivo
+: []
+? Subtitles (no) 2
+: ['no']
