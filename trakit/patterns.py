@@ -62,6 +62,7 @@ def configure(config: Config) -> Rebulk:
         value=True,
     )
     others.string('signs', 'foreign', name='forced', value=True, tags=['start-or-next-to-language'])
+    others.regex('foreign-parts', name='forced', value=True, tags=['start-or-next-to-language'])
     others.string('sdh', name='hearing_impaired', value=True)
     others.regex('hearing-impaired', name='hearing_impaired', value=True)
     others.string('hi', name='hearing_impaired', value=True, tags=['after-language'])
@@ -72,7 +73,7 @@ def configure(config: Config) -> Rebulk:
     others.regex('cc', 'closed-captions?', name='closed_caption', value=True)
 
     rebulk = Rebulk()
-    rebulk.rebulk(language(config))
+    rebulk.rebulk(language(config, others))
     rebulk.rebulk(others)
     rebulk.rules(RemoveCodeWithoutLanguage, RemoveWordNotAtStartOrNextToLanguage)
 

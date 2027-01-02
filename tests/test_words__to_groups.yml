@@ -1,0 +1,16 @@
+? John Woo (EU) Français
+: - [0, 3, John Woo EU]
+  - [1, 4, Woo EU Français]
+  - [0, 2, John Woo]
+  - [1, 3, Woo EU]
+  - [2, 4, EU Français]
+  - [0, 1, John]
+  - [1, 2, Woo]
+  - [2, 3, EU]
+  - [3, 4, Français]
+
+? PGS
+: - [0, 1, PGS]
+
+? ""
+: []

@@ -18,4 +18,10 @@ def parameters_from_yaml(test_filename: str, test_name: str | None = None) -> li
 
 
 def to_text(guess: typing.Mapping[typing.Any, typing.Any]) -> dict[str, typing.Any]:
-    return {k: str(v) if k == 'language' else v for k, v in guess.items()}
+    return {k: _to_tag(v) if k == 'language' else v for k, v in guess.items()}
+
+
+def _to_tag(language: typing.Any) -> str:
+    # the script comes before the country: babelfish 0.7 gives zh-Hans-CN, and older versions give zh-CN-Hans
+    code, *subtags = str(language).split('-')
+    return '-'.join([code, *sorted(subtags, key=len, reverse=True)])

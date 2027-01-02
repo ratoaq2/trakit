@@ -2,116 +2,49 @@ import re
 import typing
 from pathlib import Path
 
-from rebulk.match import Match
-
 seps = frozenset(r' [](){}+*|=-_~#/\\.,;:' + '\uff08\uff09')
-suppress_chars = frozenset("'")
-release_name_re = re.compile(r'(?P<release>[^\.\s]+(?:\.[^\.\s]+){2,})')
-# Audio and video terms with a code that is also a country or a language (MA, HR, NA, CH, bit)
-technical_term_re = re.compile(
-    rf'(?<![^{re.escape("".join(seps))}])'
-    r'(?:dts-?hd[-. ]?(?:ma|hr|na)|dts-hr|\d(?:\.\d)?[-_. ]?ch|\d+-?bit)'
-    rf'(?![^{re.escape("".join(seps))}])',
-    re.IGNORECASE,
+_sep = re.escape(''.join(seps))
+# 5.1 is one word
+word_re = re.compile(rf'(?:[^{_sep}]|(?<=\d)\.(?=\d))+')
+release_name_re = re.compile(r'[^\.\s]+(?:\.[^\.\s]+){2,}')
+# Non-English is not English, and Non-US is not the country US. Hi-Fi is not Hindi, and HE-AACv2 is not Hebrew
+negated_word_re = re.compile(
+    rf'(?<![^{_sep}])(?:non[{_sep}]+[^{_sep}]+|(?:hi|lo)-fi(?![^{_sep}])|he[{_sep}]aac)', re.IGNORECASE
 )
 
 
-def to_words(
-    value: str,
-    separators: frozenset[str] = seps,
-    ignore_chars: frozenset[str] = suppress_chars,
-    predicate: typing.Callable[[str], bool] = lambda x: True,
-) -> list[Match]:
-    input_string = value
-    start = 0
-    i = 0
-    word = ''
-    words: list[Match] = []
-    for c in input_string:
-        i += 1
-        if c in ignore_chars:
-            continue
-
-        if c not in separators:
-            word += c
-            continue
-
-        if not word:
-            start = i
-            continue
-
-        end = i - 1
-        if not predicate(value[start:end]):
-            input_string = blank(input_string, start, end)
-        else:
-            words.append(Match(start, i - 1, value=word))
-
-        word = ''
-        start = i
-
-    if word:
-        if not predicate(value[start:]):
-            input_string = blank(input_string, start, len(input_string))
-        else:
-            words.append(Match(start, i, value=word))
-
-    for w in words:
-        w.input_string = input_string
-
-    return words
+class Word(typing.NamedTuple):
+    start: int
+    end: int
+    value: str
 
 
-def to_combinations(words: list[Match], max_items: int) -> list[list[Match]]:
-    results: list[list[Match]] = []
-    n_words = len(words)
-    cur_size = min(max_items, n_words)
-    start = 0
-    while cur_size > 0:
-        end = start + cur_size
-        if end > n_words:
-            start = 0
-            cur_size -= 1
-            continue
-
-        results.append(words[start:end])
-        start += 1
-
-    return results
+def to_words(value: str, pattern: re.Pattern[str] = word_re) -> list[Word]:
+    """Split on the separators. A word has a letter or a digit, and its value has no apostrophes."""
+    return [
+        Word(m.start(), m.end(), m.group().replace("'", ''))
+        for m in pattern.finditer(value)
+        if any(c.isalnum() for c in m.group())
+    ]
 
 
-def to_sentence(combination: list[Match]) -> str:
-    return ' '.join([c.value for c in combination])
-
-
-def to_match(combination: list[Match], value: typing.Any) -> Match:
-    start = combination[0].start
-    end = combination[-1].end
-    input_string = combination[0].input_string
-
-    return Match(start, end, value=value, input_string=input_string)
+def to_groups(words: list[Word], max_items: int) -> typing.Iterator[tuple[int, int, str]]:
+    """Yield the first index, the end index, and the text of each group of words, the largest groups first."""
+    for size in range(min(max_items, len(words)), 0, -1):
+        for i in range(len(words) - size + 1):
+            yield i, i + size, ' '.join(w.value for w in words[i : i + size])
 
 
 def blank(string: str, start: int, end: int) -> str:
-    return string[:start] + ''.ljust(end - start, ' ') + string[end:]
-
-
-def blank_match(match: Match) -> str:
-    assert match.input_string is not None
-    return blank(match.input_string, match.start, match.end)
+    return string[:start] + ' ' * (end - start) + string[end:]
 
 
 def blank_release_names(value: str) -> str:
-    result = value
-    match = release_name_re.search(value)
-    while match:
-        result = blank(result, match.start('release'), match.end('release'))
-        match = release_name_re.search(value, match.end('release'))
-
-    return result
+    return release_name_re.sub(lambda m: ' ' * len(m.group()), value)
 
 
-def blank_technical_terms(value: str) -> str:
-    return technical_term_re.sub(lambda m: ' ' * len(m.group()), value)
+def blank_negated_words(value: str) -> str:
+    return negated_word_re.sub(lambda m: ' ' * len(m.group()), value)
 
 
 def blank_base_name_and_extension(value: str) -> str:

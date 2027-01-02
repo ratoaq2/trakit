@@ -4,7 +4,8 @@ paths:
   - "trakit/words.py"
   - "trakit/language.py"
   - "trakit/context.py"
-  - "trakit/converters/**"
+  - "trakit/codes.py"
+  - "trakit/config.py"
 ---
 
 # Matching rules
