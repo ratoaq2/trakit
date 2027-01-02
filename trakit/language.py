@@ -1,4 +1,5 @@
 import typing
+from collections.abc import Iterator
 
 from babelfish import (
     COUNTRIES,
@@ -167,6 +168,16 @@ class LanguageFinder:
             if region in self.implicit:
                 return to_match(c, Language.fromietf(self.implicit[region]))
 
+        # a language with no country is less precise than a later word of that language: French VFQ is fr-CA
+        matches = self._find_implicit_words(combinations)
+        first = next(matches, None)
+        if first is None or first.value.country:
+            return first
+
+        second = next((m for m in matches if m.value.country), None)
+        return second if second and second.value.alpha3 == first.value.alpha3 else first
+
+    def _find_implicit_words(self, combinations: list[list[Match]]) -> Iterator[Match]:
         for c in combinations:
             sentence = to_sentence(c)
             if sentence in self.implicit:
@@ -174,7 +185,8 @@ class LanguageFinder:
                 # a lower-case code of the language itself (fr, id) is the language, not the country
                 if sentence.islower() and sentence == _alpha2(lang):
                     lang = Language(lang.alpha3)
-                return to_match(c, lang)
+                yield to_match(c, lang)
+                continue
 
             try:
                 country = Country.fromguess(sentence)
@@ -183,11 +195,9 @@ class LanguageFinder:
                     if lang.name.lower() == sentence.lower():
                         lang = Language.fromname(sentence)
 
-                    return to_match(c, lang)
+                    yield to_match(c, lang)
             except CountryReverseError:
                 pass
-
-        return None
 
     def accept_word(self, string: str) -> bool:
         return string.lower() not in self.common_words and not string.isnumeric()

@@ -68,6 +68,9 @@ A code alone (`US`, `br`) gives the language of the country (`implicit-languages
 and `br` gives `pt-BR`. Exception: a lower-case code that is the code of that language gives the language
 only. `fr` gives `fr`, and `FR` gives `fr-FR`.
 
+When a language comes first and has no country, a later word of the same language gives the country.
+`French VFQ` gives `fr-CA`. `French (US)` gives `fr`, because `US` implies English.
+
 A region name (`Latin`, `Latin American`) gives `es-419`. It wins over the other words that imply a
 language: `US Latin` gives `es-419`. When the first language name in the rest of the title is not Spanish
 or Latin, that language wins: `Serbian (Latin)` gives `sr`, but `Latin American (Latin America)` gives
