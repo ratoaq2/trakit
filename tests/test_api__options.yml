@@ -174,6 +174,23 @@
     type: filename
   language: ca
 
+? Lost.in.Translation.2003.1080p.srt
+: options:
+    type: filename
+
+? movie.iw.srt
+: options:
+    type: filename
+
+? movie.mo.srt
+: options:
+    type: filename
+
+? Lost.in.Translation.2003.id.srt
+: options:
+    type: filename
+  language: id
+
 ? movie.hi.srt
 : options:
     type: filename
@@ -358,3 +375,412 @@
 : options:
     type: filename
   hearing_impaired: true
+
+? en
+: options:
+    expected_language: en
+  language: en
+
+? de
+: options:
+    expected_language: fr
+
+? ko
+: options:
+    expected_language: ko
+  language: ko
+
+? ger
+: options:
+    expected_language: de
+  language: de
+
+? pt
+: options:
+    expected_language: pt-BR
+
+? br
+: options:
+    expected_language: br
+  language: br
+
+? ca
+: options:
+    expected_language: ca
+  language: ca
+
+? uk
+: options:
+    expected_language: uk
+  language: uk
+
+? eu
+: options:
+    expected_language: eu
+  language: eu
+
+? lat
+: options:
+    expected_language: la
+  language: la
+
+? EN
+: options:
+    expected_language: en
+  language: en
+
+? DE
+: options:
+    expected_language: fr
+
+? FR
+: options:
+    expected_language: fr
+  language: fr-FR
+
+? ID
+: options:
+    expected_language: id
+  language: id-ID
+
+? UK
+: options:
+    expected_language: uk
+  language: uk
+
+? CA
+: options:
+    expected_language: ca
+  language: ca
+
+? HI
+: options:
+    expected_language: hi
+  language: hi
+
+? EU
+: options:
+    expected_language: eu
+  language: eu
+
+? Ron
+: options:
+    expected_language: ro
+  language: ro
+
+? Ger
+: options:
+    expected_language: fr
+
+? Uk
+: options:
+    expected_language: uk
+  language: uk
+
+? Lat
+: options:
+    expected_language: la
+  language: la
+
+? en-CA
+: options:
+    expected_language: fr
+
+? EN-CA
+: options:
+    expected_language: en
+  language: en-CA
+
+? en_CA
+: options:
+    expected_language: en-CA
+  language: en-CA
+
+? en-ca
+: options:
+    expected_language: fr-CA
+
+? en-GB
+: options:
+    expected_language: en-US
+
+? es-US
+: options:
+    expected_language: es
+  language: es-US
+
+? es-MX
+: options:
+    expected_language: en
+
+? en-CH
+: options:
+    expected_language: en
+  language: en-CH
+
+? EN-FR
+: options:
+    expected_language: fr
+  language: fr-FR
+
+? EN-DE
+: options:
+    expected_language: de
+  language: de
+
+? es-419
+: options:
+    expected_language: es-419
+  language: es-419
+
+? zh-Hans
+: options:
+    expected_language: zh-Hans
+  language: zh-Hans
+
+? uk-UA
+: options:
+    expected_language: uk
+  language: uk-UA
+
+? en-CA SDH
+: options:
+    expected_language: fr
+  hearing_impaired: true
+
+? en-CA (SDH)
+: options:
+    expected_language: en
+  language: en-CA
+  hearing_impaired: true
+
+? en-US, fr-FR
+: options:
+    expected_language: fr
+  language: fr-FR
+
+? en-CA / French
+: options:
+    expected_language: fr
+  language: fr
+
+? French (en-CA)
+: options:
+    expected_language: fr
+  language: fr
+
+? es-MX Forced
+: options:
+    expected_language: es-ES
+  forced: true
+
+? Commentary by Ron Howard
+: options:
+    expected_language: ro
+  commentary: true
+
+? Sous-titres en français
+: options:
+    expected_language: fr
+  language: fr
+
+? Subtítulos en español
+: options:
+    expected_language: en
+
+? EN (CA)
+: options:
+    expected_language: fr
+
+? EN (FR)
+: options:
+    expected_language: fr
+  language: fr-FR
+
+? FR (CA)
+: options:
+    expected_language: fr
+  language: fr-CA
+
+? ES (MX)
+: options:
+    expected_language: es-ES
+
+? NO US
+: options:
+    expected_language: en
+  language: en-US
+
+? EN/FR
+: options:
+    expected_language: fr
+  language: fr-FR
+
+? EN, DE, FR
+: options:
+    expected_language: de
+  language: de
+
+? EN/DE
+: options:
+    expected_language: de
+  language: de
+
+? EN/ES
+: options:
+    expected_language: fr
+
+? HI/EN
+: options:
+    expected_language: hi
+  language: hi
+
+? EN/French
+: options:
+    expected_language: fr
+  language: fr
+
+? HI/TA
+: options:
+    expected_language: en
+
+? Subtitles (EN)
+: options:
+    expected_language: fr
+
+? Subtitles (EU)
+: options:
+    expected_language: eu
+  language: eu
+
+? Forced (de)
+: options:
+    expected_language: de
+  language: de
+  forced: true
+
+? Commentary by Ron Howard (EN)
+: options:
+    expected_language: en
+  language: en
+  commentary: true
+
+? SE
+: options:
+    expected_language: se
+  language: se
+
+? Subtitles (KR)
+: options:
+    expected_language: kr
+  language: kr
+
+? EN SDH
+: options:
+    expected_language: en
+  language: en
+  hearing_impaired: true
+
+? EN HI
+: options:
+    expected_language: fr
+
+? eu Forced
+: options:
+    expected_language: eu
+  language: eu
+  forced: true
+
+? UK SDH
+: options:
+    expected_language: uk
+  language: uk
+  hearing_impaired: true
+
+? FR SDH
+: options:
+    expected_language: fr-CA
+  hearing_impaired: true
+
+? KR SDH
+: options:
+    expected_language: kr
+  language: kr
+  hearing_impaired: true
+
+? Latin Audio
+: options:
+    expected_language: la
+  language: la
+
+? Latin SDH
+: options:
+    expected_language: es
+  language: es-419
+  hearing_impaired: true
+
+? English (US) / Spanish (ES)
+: options:
+    expected_language: es
+  language: es-ES
+
+? English (US) / Spanish
+: options:
+    expected_language: es
+  language: es
+
+? English (CA) / French
+: options:
+    expected_language: fr
+  language: fr
+
+? Italian / French (Canada)
+: options:
+    expected_language: fr
+  language: fr-CA
+
+? English HI (US)
+: options:
+    expected_language: en
+  language: en-US
+  hearing_impaired: true
+
+? zh-Hant, French
+: options:
+    expected_language: fr
+  language: fr
+
+? English, French (CA)
+: options:
+    expected_language: en
+  language: en
+
+? NL (BE) / French
+: options:
+    expected_language: nl
+  language: nl-BE
+
+? Serbian (Cyrl) / Croatian
+: options:
+    expected_language: hr
+  language: hr
+
+? Chinese (Hant) / Japanese
+: options:
+    expected_language: ja
+  language: ja
+
+? Spanish (LA) / Lao
+: options:
+    expected_language: lo
+  language: lo
+
+? English / fr-FR (Canada)
+: options:
+    expected_language: en
+  language: en
+
+? Serbian (Latin) / Spanish
+: options:
+    expected_language: es
+  language: es

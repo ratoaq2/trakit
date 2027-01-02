@@ -3297,7 +3297,7 @@
 : language: en
 
 ? Mandarin Traditional
-: language: zh
+: language: zh-Hant
 
 ? Mandarin Traditional (中文 PGS)
 : language: zh-Hant
@@ -5571,3 +5571,4543 @@
 
 ? Português do Brasil
 : language: pt-BR
+
+? en
+: language: en
+
+? de
+: language: de
+
+? es
+: language: es
+
+? it
+: language: it
+
+? pt
+: language: pt
+
+? nl
+: language: nl
+
+? sv
+: language: sv
+
+? 'no'
+: language: 'no'
+
+? nb
+: language: nb
+
+? nn
+: language: nn
+
+? da
+: language: da
+
+? fi
+: language: fi
+
+? is
+: language: is
+
+? pl
+: language: pl
+
+? cs
+: language: cs
+
+? sk
+: language: sk
+
+? sl
+: language: sl
+
+? hr
+: language: hr
+
+? sr
+: language: sr
+
+? bs
+: language: bs
+
+? mk
+: language: mk
+
+? sq
+: language: sq
+
+? bg
+: language: bg
+
+? ro
+: language: ro
+
+? hu
+: language: hu
+
+? el
+: language: el
+
+? tr
+: language: tr
+
+? ru
+: language: ru
+
+? be
+: language: be
+
+? et
+: language: et
+
+? lv
+: language: lv
+
+? lt
+: language: lt
+
+? ga
+: language: ga
+
+? cy
+: language: cy
+
+? gl
+: language: gl
+
+? mt
+: language: mt
+
+? ar
+: language: ar
+
+? he
+: language: he
+
+? fa
+: language: fa
+
+? ur
+: language: ur
+
+? bn
+: language: bn
+
+? ta
+: language: ta
+
+? te
+: language: te
+
+? ml
+: language: ml
+
+? mr
+: language: mr
+
+? kn
+: language: kn
+
+? pa
+: language: pa
+
+? gu
+: language: gu
+
+? si
+: language: si
+
+? ne
+: language: ne
+
+? th
+: language: th
+
+? vi
+: language: vi
+
+? ms
+: language: ms
+
+? ja
+: language: ja
+
+? ko
+: language: ko
+
+? zh
+: language: zh
+
+? mn
+: language: mn
+
+? kk
+: language: kk
+
+? ka
+: language: ka
+
+? hy
+: language: hy
+
+? az
+: language: az
+
+? uz
+: language: uz
+
+? km
+: language: km
+
+? lo
+: language: lo
+
+? my
+: language: my
+
+? sw
+: language: sw
+
+? af
+: language: af
+
+? zu
+: language: zu
+
+? xh
+: language: xh
+
+? am
+: language: am
+
+? so
+: language: so
+
+? ha
+: language: ha
+
+? yo
+: language: yo
+
+? ig
+: language: ig
+
+? deu
+: language: de
+
+? ger
+: language: de
+
+? fra
+: language: fr
+
+? fre
+: language: fr
+
+? spa
+: language: es
+
+? por
+: language: pt
+
+? rus
+: language: ru
+
+? jpn
+: language: ja
+
+? kor
+: language: ko
+
+? zho
+: language: zh
+
+? chi
+: language: zh
+
+? nld
+: language: nl
+
+? dut
+: language: nl
+
+? swe
+: language: sv
+
+? nor
+: language: 'no'
+
+? fin
+: language: fi
+
+? isl
+: language: is
+
+? ice
+: language: is
+
+? pol
+: language: pl
+
+? ces
+: language: cs
+
+? cze
+: language: cs
+
+? slk
+: language: sk
+
+? slo
+: language: sk
+
+? slv
+: language: sl
+
+? hrv
+: language: hr
+
+? srp
+: language: sr
+
+? bos
+: language: bs
+
+? mkd
+: language: mk
+
+? bul
+: language: bg
+
+? ron
+: language: ro
+
+? rum
+: language: ro
+
+? hun
+: language: hu
+
+? ell
+: language: el
+
+? gre
+: language: el
+
+? tur
+: language: tr
+
+? ukr
+: language: uk
+
+? est
+: language: et
+
+? lav
+: language: lv
+
+? lit
+: language: lt
+
+? gle
+: language: ga
+
+? cat
+: language: ca
+
+? eus
+: language: eu
+
+? baq
+: language: eu
+
+? glg
+: language: gl
+
+? ara
+: language: ar
+
+? heb
+: language: he
+
+? fas
+: language: fa
+
+? per
+: language: fa
+
+? hin
+: language: hi
+
+? urd
+: language: ur
+
+? ben
+: language: bn
+
+? tam
+: language: ta
+
+? tel
+: language: te
+
+? mal
+: language: ml
+
+? mar
+: language: mr
+
+? tha
+: language: th
+
+? vie
+: language: vi
+
+? ind
+: language: id
+
+? msa
+: language: ms
+
+? fil
+: language: fil
+
+? mon
+: language: mn
+
+? kur
+: language: ku
+
+? und
+: {}
+
+? mul
+: {}
+
+? zxx
+: {}
+
+? mis
+: {}
+
+? DEU
+: language: de
+
+? GER
+: language: de
+
+? FRA
+: language: fr
+
+? FRE
+: language: fr
+
+? SPA
+: language: es
+
+? POR
+: language: pt
+
+? RUS
+: language: ru
+
+? JPN
+: language: ja
+
+? KOR
+: language: ko
+
+? CHI
+: language: zh
+
+? DUT
+: language: nl
+
+? NLD
+: language: nl
+
+? SWE
+: language: sv
+
+? NOR
+: language: 'no'
+
+? FIN
+: language: fi
+
+? POL
+: language: pl
+
+? CZE
+: language: cs
+
+? HUN
+: language: hu
+
+? RON
+: language: ro
+
+? RUM
+: language: ro
+
+? GRE
+: language: el
+
+? TUR
+: language: tr
+
+? UKR
+: language: uk
+
+? ARA
+: language: ar
+
+? HEB
+: language: he
+
+? HIN
+: language: hi
+
+? THA
+: language: th
+
+? VIE
+: language: vi
+
+? FAS
+: language: fa
+
+? hi
+: language: hi
+
+? dan
+: language: da
+
+? DAN
+: language: da
+
+? '(de)'
+: language: de
+
+? '[ger]'
+: language: de
+
+? enc
+: {}
+
+? EN
+: language: en
+
+? DE
+: language: de
+
+? ES
+: language: es
+
+? IT
+: language: it
+
+? PT
+: language: pt
+
+? NL
+: language: nl
+
+? SV
+: language: sv
+
+? 'NO'
+: language: 'no'
+
+? NB
+: language: nb
+
+? NN
+: language: nn
+
+? DA
+: language: da
+
+? FI
+: language: fi
+
+? IS
+: language: is
+
+? PL
+: language: pl
+
+? CS
+: language: cs
+
+? SK
+: language: sk
+
+? SL
+: language: sl
+
+? HR
+: language: hr
+
+? SR
+: language: sr
+
+? BS
+: language: bs
+
+? MK
+: language: mk
+
+? SQ
+: language: sq
+
+? BG
+: language: bg
+
+? RO
+: language: ro
+
+? HU
+: language: hu
+
+? EL
+: language: el
+
+? TR
+: language: tr
+
+? RU
+: language: ru
+
+? ET
+: language: et
+
+? LV
+: language: lv
+
+? LT
+: language: lt
+
+? GA
+: language: ga
+
+? CY
+: language: cy
+
+? GL
+: language: gl
+
+? AR
+: language: ar
+
+? HE
+: language: he
+
+? FA
+: language: fa
+
+? UR
+: language: ur
+
+? BN
+: language: bn
+
+? TA
+: language: ta
+
+? TE
+: language: te
+
+? MR
+: language: mr
+
+? GU
+: language: gu
+
+? TH
+: language: th
+
+? VI
+: language: vi
+
+? MS
+: language: ms
+
+? JA
+: language: ja
+
+? KO
+: language: ko
+
+? ZH
+: language: zh
+
+? MN
+: language: mn
+
+? KK
+: language: kk
+
+? KA
+: language: ka
+
+? HY
+: language: hy
+
+? AZ
+: language: az
+
+? UZ
+: language: uz
+
+? KM
+: language: km
+
+? LO
+: language: lo
+
+? SW
+: language: sw
+
+? AF
+: language: af
+
+? ZU
+: language: zu
+
+? XH
+: language: xh
+
+? HA
+: language: ha
+
+? YO
+: language: yo
+
+? IG
+: language: ig
+
+? '[EN]'
+: language: en
+
+? '(DE)'
+: language: de
+
+? LAT
+: {}
+
+? MUL
+: {}
+
+? Eng
+: language: en
+
+? Ger
+: language: de
+
+? Spa
+: language: es
+
+? Fre
+: language: fr
+
+? Jpn
+: language: ja
+
+? Kor
+: language: ko
+
+? Rus
+: language: ru
+
+? Hun
+: language: hu
+
+? Dan
+: language: da
+
+? En
+: language: en
+
+? De
+: language: de
+
+? Es
+: language: es
+
+? Ko
+: language: ko
+
+? Hu
+: language: hu
+
+? Ga
+: language: ga
+
+? Ha
+: language: ha
+
+? Ho
+: language: ho
+
+? Na
+: language: na
+
+? Wa
+: language: wa
+
+? Mon
+: language: mn
+
+? Ron
+: language: ro
+
+? Mal
+: language: ml
+
+? Tha
+: language: th
+
+? Som
+: language: so
+
+? Che
+: language: ce
+
+? Fur
+: language: fur
+
+? Ewe
+: language: ee
+
+? Hi
+: language: hi
+
+? La
+: language: la
+
+? Fr
+: language: fr-FR
+
+? Uk
+: language: en-GB
+
+? Eu
+: {}
+
+? Lat
+: {}
+
+? Und
+: {}
+
+? The
+: {}
+
+? en-US
+: language: en-US
+
+? en-GB
+: language: en-GB
+
+? en-CA
+: language: en-CA
+
+? en-AU
+: language: en-AU
+
+? en-NZ
+: language: en-NZ
+
+? en-IE
+: language: en-IE
+
+? en-IN
+: language: en-IN
+
+? en-ZA
+: language: en-ZA
+
+? en-SG
+: language: en-SG
+
+? en-HK
+: language: en-HK
+
+? en-PH
+: language: en-PH
+
+? es-ES
+: language: es-ES
+
+? es-MX
+: language: es-MX
+
+? es-AR
+: language: es-AR
+
+? es-CL
+: language: es-CL
+
+? es-CO
+: language: es-CO
+
+? es-PE
+: language: es-PE
+
+? es-US
+: language: es-US
+
+? pt-PT
+: language: pt-PT
+
+? pt-BR
+: language: pt-BR
+
+? fr-FR
+: language: fr-FR
+
+? fr-CA
+: language: fr-CA
+
+? fr-BE
+: language: fr-BE
+
+? fr-CH
+: language: fr-CH
+
+? de-DE
+: language: de-DE
+
+? de-AT
+: language: de-AT
+
+? de-CH
+: language: de-CH
+
+? it-IT
+: language: it-IT
+
+? it-CH
+: language: it-CH
+
+? nl-NL
+: language: nl-NL
+
+? nl-BE
+: language: nl-BE
+
+? sv-SE
+: language: sv-SE
+
+? sv-FI
+: language: sv-FI
+
+? nb-NO
+: language: nb-NO
+
+? nn-NO
+: language: nn-NO
+
+? no-NO
+: language: no-NO
+
+? da-DK
+: language: da-DK
+
+? fi-FI
+: language: fi-FI
+
+? is-IS
+: language: is-IS
+
+? pl-PL
+: language: pl-PL
+
+? cs-CZ
+: language: cs-CZ
+
+? sk-SK
+: language: sk-SK
+
+? sl-SI
+: language: sl-SI
+
+? hr-HR
+: language: hr-HR
+
+? sr-RS
+: language: sr-RS
+
+? bs-BA
+: language: bs-BA
+
+? mk-MK
+: language: mk-MK
+
+? sq-AL
+: language: sq-AL
+
+? bg-BG
+: language: bg-BG
+
+? ro-RO
+: language: ro-RO
+
+? hu-HU
+: language: hu-HU
+
+? el-GR
+: language: el-GR
+
+? tr-TR
+: language: tr-TR
+
+? ru-RU
+: language: ru-RU
+
+? uk-UA
+: language: uk-UA
+
+? be-BY
+: language: be-BY
+
+? et-EE
+: language: et-EE
+
+? lv-LV
+: language: lv-LV
+
+? lt-LT
+: language: lt-LT
+
+? ga-IE
+: language: ga-IE
+
+? cy-GB
+: language: cy-GB
+
+? mt-MT
+: language: mt-MT
+
+? eu-ES
+: language: eu-ES
+
+? ca-ES
+: language: ca-ES
+
+? gl-ES
+: language: gl-ES
+
+? ar-SA
+: language: ar-SA
+
+? ar-EG
+: language: ar-EG
+
+? ar-AE
+: language: ar-AE
+
+? he-IL
+: language: he-IL
+
+? fa-IR
+: language: fa-IR
+
+? ur-PK
+: language: ur-PK
+
+? hi-IN
+: language: hi-IN
+
+? bn-BD
+: language: bn-BD
+
+? bn-IN
+: language: bn-IN
+
+? ta-IN
+: language: ta-IN
+
+? te-IN
+: language: te-IN
+
+? ml-IN
+: language: ml-IN
+
+? mr-IN
+: language: mr-IN
+
+? kn-IN
+: language: kn-IN
+
+? pa-IN
+: language: pa-IN
+
+? gu-IN
+: language: gu-IN
+
+? si-LK
+: language: si-LK
+
+? ne-NP
+: language: ne-NP
+
+? th-TH
+: language: th-TH
+
+? vi-VN
+: language: vi-VN
+
+? id-ID
+: language: id-ID
+
+? ms-MY
+: language: ms-MY
+
+? fil-PH
+: language: fil-PH
+
+? ja-JP
+: language: ja-JP
+
+? ko-KR
+: language: ko-KR
+
+? zh-CN
+: language: zh-CN
+
+? zh-TW
+: language: zh-TW
+
+? zh-HK
+: language: zh-HK
+
+? zh-SG
+: language: zh-SG
+
+? mn-MN
+: language: mn-MN
+
+? kk-KZ
+: language: kk-KZ
+
+? ka-GE
+: language: ka-GE
+
+? hy-AM
+: language: hy-AM
+
+? az-AZ
+: language: az-AZ
+
+? uz-UZ
+: language: uz-UZ
+
+? km-KH
+: language: km-KH
+
+? lo-LA
+: language: lo-LA
+
+? my-MM
+: language: my-MM
+
+? sw-KE
+: language: sw-KE
+
+? af-ZA
+: language: af-ZA
+
+? zu-ZA
+: language: zu-ZA
+
+? am-ET
+: language: am-ET
+
+? en-us
+: language: en-US
+
+? EN-US
+: language: en-US
+
+? en_US
+: language: en-US
+
+? en_us
+: language: en-US
+
+? En-Us
+: language: en-US
+
+? en-gb
+: language: en-GB
+
+? EN-GB
+: language: en-GB
+
+? en_GB
+: language: en-GB
+
+? en-ca
+: language: en-CA
+
+? EN-CA
+: language: en-CA
+
+? en_CA
+: language: en-CA
+
+? en-au
+: language: en-AU
+
+? EN-AU
+: language: en-AU
+
+? en-UK
+: language: en-GB
+
+? en-uk
+: language: en-GB
+
+? EN-UK
+: language: en-GB
+
+? es-mx
+: language: es-MX
+
+? ES-MX
+: language: es-MX
+
+? es_MX
+: language: es-MX
+
+? es-es
+: language: es-ES
+
+? ES-ES
+: language: es-ES
+
+? es-us
+: language: es-US
+
+? pt-br
+: language: pt-BR
+
+? PT-BR
+: language: pt-BR
+
+? pt_BR
+: language: pt-BR
+
+? pt-pt
+: language: pt-PT
+
+? PT-PT
+: language: pt-PT
+
+? fr-ca
+: language: fr-CA
+
+? FR-CA
+: language: fr-CA
+
+? fr_CA
+: language: fr-CA
+
+? fr-fr
+: language: fr-FR
+
+? FR-FR
+: language: fr-FR
+
+? de-de
+: language: de-DE
+
+? DE-DE
+: language: de-DE
+
+? de_DE
+: language: de-DE
+
+? de-at
+: language: de-AT
+
+? ko-kr
+: language: ko-KR
+
+? KO-KR
+: language: ko-KR
+
+? ja-jp
+: language: ja-JP
+
+? JA-JP
+: language: ja-JP
+
+? zh-cn
+: language: zh-CN
+
+? ZH-TW
+: language: zh-TW
+
+? zh_TW
+: language: zh-TW
+
+? hu-hu
+: language: hu-HU
+
+? eng-US
+: language: en-US
+
+? eng-GB
+: language: en-GB
+
+? eng-CA
+: language: en-CA
+
+? spa-MX
+: language: es-MX
+
+? por-BR
+: language: pt-BR
+
+? fra-CA
+: language: fr-CA
+
+? fre-CA
+: language: fr-CA
+
+? ger-CH
+: language: de-CH
+
+? chi-TW
+: language: zh-TW
+
+? es-419
+: language: es-419
+
+? ES-419
+: language: es-419
+
+? es_419
+: language: es-419
+
+? spa-419
+: language: es-419
+
+? es-LA
+: language: es-419
+
+? ES-LA
+: language: es-419
+
+? zh-Hans
+: language: zh-Hans
+
+? zh-Hant
+: language: zh-Hant
+
+? zh-hans
+: language: zh-Hans
+
+? ZH-HANT
+: language: zh-Hant
+
+? zh_Hans
+: language: zh-Hans
+
+? chi-Hans
+: language: zh-Hans
+
+? zh-Hans-CN
+: language: zh-CN-Hans
+
+? zh-Hant-TW
+: language: zh-TW-Hant
+
+? zh-Hant-HK
+: language: zh-HK-Hant
+
+? sr-Latn
+: language: sr-Latn
+
+? sr-Cyrl
+: language: sr-Cyrl
+
+? sr-Latn-RS
+: language: sr-RS-Latn
+
+? ZH (Simplified)
+: language: zh-Hans
+
+? ZH (Traditional)
+: language: zh-Hant
+
+? zh Simplified
+: language: zh-Hans
+
+? CHI (Simplified)
+: language: zh-Hans
+
+? CHI Traditional
+: language: zh-Hant
+
+? ES (Latin America)
+: language: es-419
+
+? ES Latin American
+: language: es-419
+
+? es (Latin American)
+: language: es-419
+
+? SPA (Latin American)
+: language: es-419
+
+? en-FR
+: language: en-FR
+
+? en-CH
+: language: en-CH
+
+? en-SE
+: language: en-SE
+
+? en_DE
+: language: en-DE
+
+? de-US
+: language: de-US
+
+? fr_MA
+: language: fr-MA
+
+? es-BR
+: language: es-BR
+
+? eng-CH
+: language: en-CH
+
+? '(en-CA)'
+: language: en-CA
+
+? '[pt-PT]'
+: language: pt-PT
+
+? es-la
+: language: es-419
+
+? zh-TW-Hant
+: language: zh-TW-Hant
+
+? EN-FR
+: language: en
+
+? en-fr
+: language: en
+
+? En-Fr
+: {}
+
+? en_fr
+: language: en
+
+? EN-CH
+: language: en
+
+? en-ch
+: language: en
+
+? EN-DE
+: language: en
+
+? EN-ES
+: language: en
+
+? EN-IT
+: language: en
+
+? DE-EN
+: language: de
+
+? de-en
+: language: de
+
+? EN-JA
+: language: en
+
+? FR-EN
+: language: fr-FR
+
+? GER-ENG
+: language: de
+
+? ITA-ENG
+: language: it
+
+? en-CC
+: language: en
+  closed_caption: true
+
+? EN-CC
+: language: en
+  closed_caption: true
+
+? EN-AD
+: language: en
+  descriptive: true
+
+? EN-HI
+: language: en
+  hearing_impaired: true
+
+? Hi-Fi
+: {}
+
+? hi-fi
+: {}
+
+? Lo-Fi
+: {}
+
+? Sci-Fi
+: {}
+
+? no-go
+: {}
+
+? CD-DA
+: {}
+
+? Non-EN
+: {}
+
+? non-de
+: {}
+
+? non-DE
+: {}
+
+? to-do
+: {}
+
+? To-Do
+: {}
+
+? to-be
+: {}
+
+? He-Man
+: {}
+
+? he-man
+: {}
+
+? DAN-ENG
+: language: da
+
+? EN-AT
+: language: en
+
+? VO
+: {}
+
+? Vo
+: {}
+
+? vo
+: {}
+
+? VO-ST
+: {}
+
+? VO-FR
+: language: fr-FR
+
+? VO-EN
+: language: en
+
+? Non-FR
+: {}
+
+? non-fr
+: {}
+
+? non-FR
+: {}
+
+? Non-US
+: {}
+
+? Non-BR subs
+: {}
+
+? Non-US audio (English)
+: language: en
+
+? English (Non-US)
+: language: en
+
+? as-is
+: {}
+
+? As-Is
+: {}
+
+? AS-IS
+: {}
+
+? As aired
+: {}
+
+? Mix as aired (English)
+: language: en
+
+? as
+: language: as
+
+? as-IN
+: language: as-IN
+
+? ST
+: {}
+
+? St
+: {}
+
+? st
+: {}
+
+? ST-FR
+: language: fr-FR
+
+? ST-EN
+: language: en
+
+? FR-ST
+: language: fr-FR
+
+? st-ZA
+: language: st-ZA
+
+? en-US SDH
+: language: en-US
+  hearing_impaired: true
+
+? en-US (SDH)
+: language: en-US
+  hearing_impaired: true
+
+? en-US CC
+: language: en-US
+  closed_caption: true
+
+? en-US HI
+: language: en-US
+  hearing_impaired: true
+
+? en-US (HI)
+: language: en-US
+  hearing_impaired: true
+
+? en-US AD
+: language: en-US
+  descriptive: true
+
+? en-US Forced
+: language: en-US
+  forced: true
+
+? en-US (Forced)
+: language: en-US
+  forced: true
+
+? en-US Signs
+: language: en-US
+  forced: true
+
+? en-US Commentary
+: language: en-US
+  commentary: true
+
+? en-CA SDH
+: language: en-CA
+  hearing_impaired: true
+
+? en-CA (SDH)
+: language: en-CA
+  hearing_impaired: true
+
+? en-CA CC
+: language: en-CA
+  closed_caption: true
+
+? en-CA HI
+: language: en-CA
+  hearing_impaired: true
+
+? en-CA (HI)
+: language: en-CA
+  hearing_impaired: true
+
+? en-CA AD
+: language: en-CA
+  descriptive: true
+
+? en-CA Forced
+: language: en-CA
+  forced: true
+
+? en-CA (Forced)
+: language: en-CA
+  forced: true
+
+? en-CA Signs
+: language: en-CA
+  forced: true
+
+? en-CA Commentary
+: language: en-CA
+  commentary: true
+
+? pt-BR SDH
+: language: pt-BR
+  hearing_impaired: true
+
+? pt-BR (SDH)
+: language: pt-BR
+  hearing_impaired: true
+
+? pt-BR CC
+: language: pt-BR
+  closed_caption: true
+
+? pt-BR HI
+: language: pt-BR
+  hearing_impaired: true
+
+? pt-BR (HI)
+: language: pt-BR
+  hearing_impaired: true
+
+? pt-BR AD
+: language: pt-BR
+  descriptive: true
+
+? pt-BR Forced
+: language: pt-BR
+  forced: true
+
+? pt-BR (Forced)
+: language: pt-BR
+  forced: true
+
+? pt-BR Signs
+: language: pt-BR
+  forced: true
+
+? pt-BR Commentary
+: language: pt-BR
+  commentary: true
+
+? es-419 SDH
+: language: es-419
+  hearing_impaired: true
+
+? es-419 (Forced)
+: language: es-419
+  forced: true
+
+? zh-Hans (Forced)
+: language: zh-Hans
+  forced: true
+
+? en-US DDP 5.1
+: language: en-US
+
+? en-CA DDP 5.1
+: language: en-CA
+
+? pt-BR AC3 5.1
+: language: pt-BR
+
+? es-419 DDP 5.1
+: language: es-419
+
+? Subtitles (en-CA)
+: language: en-CA
+
+? Audio [en-GB]
+: language: en-GB
+
+? English (en-US)
+: language: en-US
+
+? English [en-GB]
+: language: en-GB
+
+? en-CA - English
+: language: en-CA
+
+? English (Canada) [en-CA]
+: language: en-CA
+
+? Spanish (es-MX)
+: language: es-MX
+
+? Portuguese (pt-BR)
+: language: pt-BR
+
+? Commentary by Ron Howard (en-CA)
+: language: en-CA
+  commentary: true
+
+? en-CH SDH
+: language: en-CH
+  hearing_impaired: true
+
+? SDH en-FR
+: language: en-FR
+  hearing_impaired: true
+
+? EN-US SDH
+: language: en-US
+  hearing_impaired: true
+
+? Forced PT-BR
+: language: pt-BR
+  forced: true
+
+? English (en-us)
+: language: en-US
+
+? '[en-gb] SDH'
+: language: en-GB
+  hearing_impaired: true
+
+? en-US-SDH
+: language: en-US
+  hearing_impaired: true
+
+? en_US SDH
+: language: en-US
+  hearing_impaired: true
+
+? zh-Hant-TW (Forced)
+: language: zh-TW-Hant
+  forced: true
+
+? ZH-HANS Forced
+: language: zh-Hans
+  forced: true
+
+? es-LA Forced
+: language: es-419
+  forced: true
+
+? eng-US SDH
+: language: en-US
+  hearing_impaired: true
+
+? en-US, fr-FR
+: language: en-US
+
+? Track 1 - en-US
+: language: en-US
+
+? Español (es-419)
+: language: es-419
+
+? The no-no film
+: {}
+
+? A so-so version
+: {}
+
+? No-No commentary
+: commentary: true
+
+? The AM-FM radio
+: {}
+
+? Ron-Ho commentary (en-US)
+: language: en-US
+  commentary: true
+
+? Sous-titres en français
+: language: fr
+
+? Sous-titres en français (SDH)
+: language: fr
+  hearing_impaired: true
+
+? Sous-titres en français (Canada)
+: language: fr-CA
+
+? Version en français
+: language: fr
+
+? En français
+: language: fr
+
+? en français
+: language: fr
+
+? Commentaire en VFF
+: language: fr-FR
+
+? Subtítulos en español
+: language: es
+
+? Subtítulos en español (México)
+: language: es-MX
+
+? Subtítulos en español de España
+: language: es-ES
+
+? Doblaje en español
+: language: es
+
+? Audio en español
+: language: es
+
+? En español
+: language: es
+
+? en Español
+: language: es
+
+? EN ESPAÑOL
+: language: es
+
+? Legendas em português
+: language: pt
+
+? Sottotitoli in italiano
+: language: it
+
+? Untertitel auf Deutsch
+: language: de
+
+? Deutsch mit Untertitel
+: language: de
+
+? Nederlands voor doven en slechthorenden
+: language: nl
+
+? Ondertiteling en audio Nederlands
+: language: nl
+
+? Português de Portugal
+: language: pt-PT
+
+? Français du Canada
+: language: fr-CA
+
+? English as it is spoken
+: language: en
+
+? English no music
+: language: en
+
+? No music (English)
+: language: en
+
+? Mon Oncle (Français)
+: language: fr
+
+? Ha ha ha (English)
+: language: en
+
+? La La Land (English)
+: language: en
+
+? Traduit en anglais
+: {}
+
+? Subtítulos en inglés
+: {}
+
+? Version en VO
+: {}
+
+? Mise en scène
+: {}
+
+? Voz en off
+: {}
+
+? Subtítulos de la película
+: {}
+
+? Pista de audio
+: {}
+
+? Versión de cine
+: {}
+
+? Som original
+: {}
+
+? Mon Oncle
+: {}
+
+? La La Land
+: {}
+
+? De Nederlandse versie
+: {}
+
+? Dit is een film en meer
+: {}
+
+? Sous-titres pour sourds et malentendants
+: {}
+
+? No subtitles
+: {}
+
+? No music
+: {}
+
+? Track No 1
+: {}
+
+? No. 1
+: {}
+
+? As it is
+: {}
+
+? So it is
+: {}
+
+? Is it so
+: {}
+
+? It is so
+: {}
+
+? To be or not to be
+: {}
+
+? He is my son
+: {}
+
+? Her voice
+: {}
+
+? May the fourth
+: {}
+
+? Per person
+: {}
+
+? Pan and scan
+: {}
+
+? Sun and moon
+: {}
+
+? Run time
+: {}
+
+? War cut
+: {}
+
+? Or else
+: {}
+
+? Am I
+: {}
+
+? Ha ha ha
+: {}
+
+? Ho ho ho
+: {}
+
+? No no no
+: {}
+
+? Na na na
+: {}
+
+? Mix as aired
+: {}
+
+? Das ist so
+: {}
+
+? Cat and dog
+: {}
+
+? The bad son
+: {}
+
+? Stereo mix by the band
+: {}
+
+? Original version
+: {}
+
+? No commentary
+: commentary: true
+
+? My commentary
+: commentary: true
+
+? Mise en scène commentary
+: commentary: true
+
+? Commentary by Ron Howard
+: commentary: true
+
+? Commentary by Ron Perlman
+: commentary: true
+
+? Commentary by director Ron Howard
+: commentary: true
+
+? Commentary by Bong Joon Ho
+: commentary: true
+
+? Commentary by Bong Joon-ho
+: commentary: true
+
+? Commentary by Hu Jun
+: commentary: true
+
+? Commentary by Ko Ah-sung
+: commentary: true
+
+? Commentary by Che Smith
+: commentary: true
+
+? Commentary by Mal Brown
+: commentary: true
+
+? Commentary by Mon Smith
+: commentary: true
+
+? Commentary by Jet Li
+: commentary: true
+
+? Commentary by Yo-Yo Ma
+: commentary: true
+
+? Commentary by Ti West
+: commentary: true
+
+? Commentary by Bo Burnham
+: commentary: true
+
+? Commentary by Ty Burrell
+: commentary: true
+
+? Commentary by Ana de Armas
+: commentary: true
+
+? Commentary by Robert De Niro
+: commentary: true
+
+? Commentary by Lars von Trier
+: commentary: true
+
+? Commentary by El Goro
+: commentary: true
+
+? Commentary by Jason Ha
+: commentary: true
+
+? Commentary by Ga Smith
+: commentary: true
+
+? Commentary by Tha Smith
+: commentary: true
+
+? Commentary by Ron Howard (English)
+: language: en
+  commentary: true
+
+? Commentary by Bong Joon Ho (Korean)
+: language: ko
+  commentary: true
+
+? EN - English
+: language: en
+
+? en - English
+: language: en
+
+? 'EN: English'
+: language: en
+
+? en | English
+: language: en
+
+? KO - 한국어
+: language: ko
+
+? RON - Romanian
+: language: ro
+
+? Commentary by Sam Raimi
+: commentary: true
+
+? Commentary by Pam Grier
+: commentary: true
+
+? Commentary by Sam Raimi (English)
+: language: en
+  commentary: true
+
+? Ron-Ho
+: {}
+
+? EN (US)
+: language: en-US
+
+? en (US)
+: language: en-US
+
+? en (us)
+: language: en-US
+
+? EN [US]
+: language: en-US
+
+? EN US
+: language: en-US
+
+? US EN
+: language: en-US
+
+? ENG (US)
+: language: en-US
+
+? ENG US
+: language: en-US
+
+? EN (UK)
+: language: en-GB
+
+? EN UK
+: language: en-GB
+
+? en (uk)
+: language: en-GB
+
+? EN (GB)
+: language: en-GB
+
+? EN [GB]
+: language: en-GB
+
+? EN GB
+: language: en-GB
+
+? ENG (GB)
+: language: en-GB
+
+? EN (CA)
+: language: en-CA
+
+? en (CA)
+: language: en-CA
+
+? en (ca)
+: language: en-CA
+
+? EN CA
+: language: en-CA
+
+? ENG (CA)
+: language: en-CA
+
+? EN (AU)
+: language: en-AU
+
+? EN AU
+: language: en-AU
+
+? EN (HK)
+: language: en-HK
+
+? EN (IN)
+: language: en-IN
+
+? ES (MX)
+: language: es-MX
+
+? es (mx)
+: language: es-MX
+
+? ES MX
+: language: es-MX
+
+? SPA (MX)
+: language: es-MX
+
+? ES (ES)
+: language: es-ES
+
+? ES [ES]
+: language: es-ES
+
+? ES (US)
+: language: es-US
+
+? ES (LA)
+: language: es-419
+
+? ES LA
+: language: es-419
+
+? SPA (LA)
+: language: es-419
+
+? PT (BR)
+: language: pt-BR
+
+? pt (br)
+: language: pt-BR
+
+? PT BR
+: language: pt-BR
+
+? POR (BR)
+: language: pt-BR
+
+? PT (PT)
+: language: pt-PT
+
+? FR (CA)
+: language: fr-CA
+
+? fr (ca)
+: language: fr-CA
+
+? FR CA
+: language: fr-CA
+
+? FRE (CA)
+: language: fr-CA
+
+? FR (BE)
+: language: fr-BE
+
+? DE (CH)
+: language: de-CH
+
+? DE (AT)
+: language: de-AT
+
+? NL (BE)
+: language: nl-BE
+
+? ZH (TW)
+: language: zh-TW
+
+? ZH (HK)
+: language: zh-HK
+
+? KO (KR)
+: language: ko-KR
+
+? JA (JP)
+: language: ja-JP
+
+? EN (United States)
+: language: en-US
+
+? EN (United Kingdom)
+: language: en-GB
+
+? EN (Canada)
+: language: en-CA
+
+? EN Canada
+: language: en-CA
+
+? EN (Australia)
+: language: en-AU
+
+? EN (British)
+: language: en-GB
+
+? en (Canada)
+: language: en-CA
+
+? ENG (Canada)
+: language: en-CA
+
+? ES (Mexico)
+: language: es-MX
+
+? ES (Spain)
+: language: es-ES
+
+? ES (España)
+: language: es-ES
+
+? PT (Brazil)
+: language: pt-BR
+
+? PT (Brasil)
+: language: pt-BR
+
+? PT (Portugal)
+: language: pt-PT
+
+? FR (Canada)
+: language: fr-CA
+
+? DE (Austria)
+: language: de-AT
+
+? EN [NF]
+: language: en
+
+? EN [CR]
+: language: en
+
+? EN (IT)
+: language: en
+
+? EN (FR)
+: language: en
+
+? en CA
+: language: en-CA
+
+? FR (CH)
+: language: fr-CH
+
+? CA (ES)
+: language: ca-ES
+
+? UK (UA)
+: language: uk-UA
+
+? HI (IN)
+: language: hi-IN
+
+? EU (ES)
+: language: eu-ES
+
+? MS (MY)
+: language: ms-MY
+
+? SV (FI)
+: language: sv-FI
+
+? GER (AT)
+: language: de-AT
+
+? Ger (AT)
+: language: de-AT
+
+? EN (Japan)
+: language: en-JP
+
+? EN (CH)
+: language: en
+
+? DE (US)
+: language: de
+
+? ES (CA)
+: language: es
+
+? '[ES] (MX)'
+: language: es-MX
+
+? EN FR
+: language: en
+
+? FR FR
+: language: fr-FR
+
+? pt br
+: language: pt-BR
+
+? BR PT
+: language: pt-BR
+
+? en us
+: language: en-US
+
+? En Us
+: {}
+
+? de France
+: language: fr-FR
+
+? no no
+: {}
+
+? No No
+: {}
+
+? NO NO
+: {}
+
+? so so
+: {}
+
+? SO SO
+: {}
+
+? it is
+: {}
+
+? It Is
+: {}
+
+? IT IS
+: {}
+
+? is it
+: {}
+
+? no ma
+: {}
+
+? NO MA
+: {}
+
+? to be
+: {}
+
+? to go
+: {}
+
+? as is
+: {}
+
+? AS IN
+: {}
+
+? As In
+: {}
+
+? be my
+: {}
+
+? so it
+: {}
+
+? my my
+: {}
+
+? LA LA
+: {}
+
+? es mx
+: {}
+
+? No Japan
+: {}
+
+? NO JAPAN
+: {}
+
+? Go In
+: {}
+
+? EN/FR
+: language: en
+
+? EN + FR
+: language: en
+
+? EN & ES
+: language: en
+
+? EN, DE, FR
+: language: en
+
+? en/fr
+: language: en
+
+? FR/EN
+: language: fr-FR
+
+? DE/EN
+: language: de
+
+? JA/EN
+: language: ja
+
+? KO/EN
+: language: ko
+
+? ENG/FRE
+: language: en
+
+? ENG-SPA
+: language: en
+
+? GER/ENG
+: language: de
+
+? English/FR
+: language: en
+
+? EN/French
+: language: fr
+
+? ENG/GER
+: language: en
+
+? EN | FR
+: language: en
+
+? EN; FR
+: language: en
+
+? EN - FR
+: language: en
+
+? EN_FR_DE
+: language: en
+
+? EN-FR-DE
+: language: en
+
+? EN.FR
+: language: en
+
+? DE (EN)
+: language: de
+
+? EN/FR/DE/ES
+: language: en
+
+? NL/BE
+: language: nl
+
+? EN/CA
+: language: en
+
+? EN/ID
+: language: en
+
+? ES, EN
+: language: es
+
+? KO + EN
+: language: ko
+
+? en, de
+: language: en
+
+? JPN/ENG
+: language: ja
+
+? en - Français
+: language: fr
+
+? EN/US
+: language: en-US
+
+? US/EN
+: language: en-US
+
+? EN/UK
+: language: en-GB
+
+? UK/EN
+: language: en-GB
+
+? PT/BR
+: language: pt-BR
+
+? BR/PT
+: language: pt-BR
+
+? CA/EN
+: language: en
+
+? FR/CA
+: language: fr-CA
+
+? US/UK
+: language: en-US
+
+? ID/EN
+: language: id-ID
+
+? en-US/fr-FR
+: language: en-US
+
+? HI/EN
+: language: en
+
+? LA/EN
+: language: en
+
+? no/no
+: {}
+
+? No, no
+: {}
+
+? no, no, no
+: {}
+
+? ha, ha, ha
+: {}
+
+? So, so
+: {}
+
+? SO & SO
+: {}
+
+? Me & My
+: {}
+
+? to/as
+: {}
+
+? To & Fro
+: {}
+
+? Ben & Sam
+: {}
+
+? Dan & Ben
+: {}
+
+? Man, War
+: {}
+
+? Fan/New
+: {}
+
+? AM/FM
+: {}
+
+? am/pm
+: {}
+
+? AC/DC
+: {}
+
+? Yes/No
+: {}
+
+? YES/NO
+: {}
+
+? SD/HD
+: {}
+
+? und/en
+: {}
+
+? GER, ENG
+: language: de
+
+? ENG & SPA
+: language: en
+
+? man & war
+: {}
+
+? he & it
+: {}
+
+? so, it
+: {}
+
+? no, is it
+: {}
+
+? '[EN] SDH'
+: language: en
+  hearing_impaired: true
+
+? SDH (EN)
+: language: en
+  hearing_impaired: true
+
+? Forced (EN)
+: language: en
+  forced: true
+
+? Forced (en)
+: language: en
+  forced: true
+
+? Forced (de)
+: language: de
+  forced: true
+
+? Forced [ES]
+: language: es
+  forced: true
+
+? Commentary (EN)
+: language: en
+  commentary: true
+
+? Commentary [en]
+: language: en
+  commentary: true
+
+? Audio Description (EN)
+: language: en
+  descriptive: true
+
+? AC3 5.1 (EN)
+: language: en
+
+? AC3 5.1 [en]
+: language: en
+
+? '[EN] AAC 2.0'
+: language: en
+
+? AAC [JA]
+: language: ja
+
+? Subtitles (EN)
+: language: en
+
+? Subtitles (en)
+: language: en
+
+? Subtitles [en]
+: language: en
+
+? Audio (de)
+: language: de
+
+? Full (EN)
+: language: en
+
+? Full [de]
+: language: de
+
+? Original (JA)
+: language: ja
+
+? Original (KO)
+: language: ko
+
+? Dubbed (ES)
+: language: es
+
+? Main Audio (en)
+: language: en
+
+? Stripped SRT (EN)
+: language: en
+
+? (en)
+: language: en
+
+? '[en]'
+: language: en
+
+? (EN)
+: language: en
+
+? Subtitles (ger)
+: language: de
+
+? Subtitles [spa]
+: language: es
+
+? Commentary by Ron Howard (EN)
+: language: en
+  commentary: true
+
+? Commentary by Ron Howard [en]
+: language: en
+  commentary: true
+
+? Commentary by Bong Joon Ho (KO)
+: language: ko
+  commentary: true
+
+? Movie (IT)
+: language: it
+
+? Dub (NO)
+: language: 'no'
+
+? Subtitles (dan)
+: language: da
+
+? Audio (hi)
+: language: hi
+
+? Subtitles (SV)
+: language: sv
+
+? (EN) Subtitles
+: language: en
+
+? Subtitles ( EN )
+: language: en
+
+? Commentary (EN) Track 2
+: language: en
+  commentary: true
+
+? Full (GER)
+: language: de
+
+? Signs (en)
+: language: en
+  forced: true
+
+? SDH [en]
+: language: en
+  hearing_impaired: true
+
+? English (DE)
+: language: en
+
+? Director (English) [DE]
+: language: en
+
+? Version (US)
+: language: en-US
+
+? Dub (FR)
+: language: fr-FR
+
+? Commentary (Ben)
+: commentary: true
+
+? Commentary (Ron)
+: commentary: true
+
+? Audio (HI)
+: {}
+
+? Full (LA)
+: {}
+
+? Audio (EU)
+: {}
+
+? Subtitles (ST)
+: {}
+
+? Video (SD)
+: {}
+
+? Movie [SD]
+: {}
+
+? Movie (TS)
+: {}
+
+? Movie (PAL)
+: {}
+
+? Movie [NF]
+: {}
+
+? Movie [CR]
+: {}
+
+? Part (II)
+: {}
+
+? Subtitles (new)
+: {}
+
+? Subtitles (NEW)
+: {}
+
+? Subtitles (fan)
+: {}
+
+? Full (SDH)
+: hearing_impaired: true
+
+? Track (A)
+: {}
+
+? Audio (und)
+: {}
+
+? Full (version)
+: {}
+
+? Arabic (SD)
+: language: ar-SD
+
+? Arabic [SD]
+: language: ar
+
+? Audio (ALT)
+: {}
+
+? Mix (PRO)
+: {}
+
+? Audio (man)
+: {}
+
+? Part (ii)
+: {}
+
+? Subtitles (POR)
+: language: pt
+
+? Subtitles (fil)
+: {}
+
+? English [SD]
+: language: en
+
+? AE
+: {}
+
+? BO
+: {}
+
+? CH
+: {}
+
+? CO
+: {}
+
+? CR
+: {}
+
+? CU
+: {}
+
+? DZ
+: {}
+
+? EE
+: {}
+
+? IE
+: {}
+
+? KR
+: {}
+
+? KW
+: {}
+
+? LI
+: {}
+
+? LU
+: {}
+
+? NG
+: {}
+
+? SE
+: {}
+
+? SG
+: {}
+
+? TN
+: {}
+
+? TW
+: {}
+
+? VE
+: {}
+
+? ZA
+: {}
+
+? ae
+: language: ae
+
+? bo
+: language: bo
+
+? ch
+: language: ch
+
+? co
+: language: co
+
+? cr
+: language: cr
+
+? cu
+: language: cu
+
+? dz
+: language: dz
+
+? ee
+: language: ee
+
+? ie
+: language: ie
+
+? kr
+: language: kr
+
+? kw
+: language: kw
+
+? li
+: language: li
+
+? lu
+: language: lu
+
+? ng
+: language: ng
+
+? se
+: language: se
+
+? sg
+: language: sg
+
+? tn
+: language: tn
+
+? tw
+: language: tw
+
+? ve
+: language: ve
+
+? za
+: language: za
+
+? '[KR]'
+: {}
+
+? Subtitles (KR)
+: {}
+
+? Subtitles (CH)
+: {}
+
+? Audio [SE]
+: {}
+
+? Subtitles (kr)
+: language: kr
+
+? EN/SE
+: language: en
+
+? SE/NO
+: language: 'no'
+
+? DE-CH
+: language: de-CH
+
+? Swedish (SE)
+: language: sv-SE
+
+? Korean KR
+: language: ko-KR
+
+? se-NO
+: language: se-NO
+
+? TN (ZA)
+: language: tn-ZA
+
+? MY
+: language: my
+
+? BE
+: language: be
+
+? Subtitles (MY)
+: language: my
+
+? EN SDH
+: language: en
+  hearing_impaired: true
+
+? EN (SDH)
+: language: en
+  hearing_impaired: true
+
+? EN CC
+: language: en
+  closed_caption: true
+
+? EN HI
+: language: en
+  hearing_impaired: true
+
+? EN (HI)
+: language: en
+  hearing_impaired: true
+
+? EN AD
+: language: en
+  descriptive: true
+
+? EN Forced
+: language: en
+  forced: true
+
+? EN (Forced)
+: language: en
+  forced: true
+
+? EN Signs
+: language: en
+  forced: true
+
+? EN Commentary
+: language: en
+  commentary: true
+
+? en SDH
+: language: en
+  hearing_impaired: true
+
+? en (SDH)
+: language: en
+  hearing_impaired: true
+
+? en CC
+: language: en
+  closed_caption: true
+
+? en HI
+: language: en
+  hearing_impaired: true
+
+? en (HI)
+: language: en
+  hearing_impaired: true
+
+? en AD
+: language: en
+  descriptive: true
+
+? en Forced
+: language: en
+  forced: true
+
+? en (Forced)
+: language: en
+  forced: true
+
+? en Signs
+: language: en
+  forced: true
+
+? en Commentary
+: language: en
+  commentary: true
+
+? ENG (SDH)
+: language: en
+  hearing_impaired: true
+
+? ENG CC
+: language: en
+  closed_caption: true
+
+? ENG HI
+: language: en
+  hearing_impaired: true
+
+? ENG (HI)
+: language: en
+  hearing_impaired: true
+
+? ENG AD
+: language: en
+  descriptive: true
+
+? ENG Forced
+: language: en
+  forced: true
+
+? ENG (Forced)
+: language: en
+  forced: true
+
+? ENG Signs
+: language: en
+  forced: true
+
+? ENG Commentary
+: language: en
+  commentary: true
+
+? DE SDH
+: language: de
+  hearing_impaired: true
+
+? DE (SDH)
+: language: de
+  hearing_impaired: true
+
+? DE CC
+: language: de
+  closed_caption: true
+
+? DE HI
+: language: de
+  hearing_impaired: true
+
+? DE (HI)
+: language: de
+  hearing_impaired: true
+
+? DE AD
+: language: de
+  descriptive: true
+
+? DE Forced
+: language: de
+  forced: true
+
+? DE (Forced)
+: language: de
+  forced: true
+
+? DE Signs
+: language: de
+  forced: true
+
+? DE Commentary
+: language: de
+  commentary: true
+
+? KO SDH
+: language: ko
+  hearing_impaired: true
+
+? KO (SDH)
+: language: ko
+  hearing_impaired: true
+
+? KO CC
+: language: ko
+  closed_caption: true
+
+? KO HI
+: language: ko
+  hearing_impaired: true
+
+? KO (HI)
+: language: ko
+  hearing_impaired: true
+
+? KO AD
+: language: ko
+  descriptive: true
+
+? KO Forced
+: language: ko
+  forced: true
+
+? KO (Forced)
+: language: ko
+  forced: true
+
+? KO Signs
+: language: ko
+  forced: true
+
+? KO Commentary
+: language: ko
+  commentary: true
+
+? ES SDH
+: language: es
+  hearing_impaired: true
+
+? ES (SDH)
+: language: es
+  hearing_impaired: true
+
+? ES CC
+: language: es
+  closed_caption: true
+
+? ES HI
+: language: es
+  hearing_impaired: true
+
+? ES (HI)
+: language: es
+  hearing_impaired: true
+
+? ES AD
+: language: es
+  descriptive: true
+
+? ES Forced
+: language: es
+  forced: true
+
+? ES (Forced)
+: language: es
+  forced: true
+
+? ES Signs
+: language: es
+  forced: true
+
+? ES Commentary
+: language: es
+  commentary: true
+
+? EN [SDH]
+: language: en
+  hearing_impaired: true
+
+? EN [HI]
+: language: en
+  hearing_impaired: true
+
+? EN [CC]
+: language: en
+  closed_caption: true
+
+? SDH EN
+: language: en
+  hearing_impaired: true
+
+? SDH - EN
+: language: en
+  hearing_impaired: true
+
+? Forced EN
+: language: en
+  forced: true
+
+? Commentary - DE
+: language: de
+  commentary: true
+
+? EN Closed Captions
+: language: en
+  closed_caption: true
+
+? EN Hearing Impaired
+: language: en
+  hearing_impaired: true
+
+? EN Audio Description
+: language: en
+  descriptive: true
+
+? EN Descriptive
+: language: en
+  descriptive: true
+
+? EN Signs & Songs
+: language: en
+  forced: true
+
+? EN (Signs & Songs)
+: language: en
+  forced: true
+
+? EN Foreign Parts
+: language: en
+  forced: true
+
+? EN SDH Forced
+: language: en
+  hearing_impaired: true
+  forced: true
+
+? EN Forced SDH
+: language: en
+  hearing_impaired: true
+  forced: true
+
+? EN CC SDH
+: language: en
+  hearing_impaired: true
+  closed_caption: true
+
+? EN (US) SDH
+: language: en-US
+  hearing_impaired: true
+
+? HU Forced
+: language: hu
+  forced: true
+
+? THA Forced
+: language: th
+  forced: true
+
+? RON SDH
+: language: ro
+  hearing_impaired: true
+
+? GER Forced
+: language: de
+  forced: true
+
+? JPN Signs
+: language: ja
+  forced: true
+
+? HI SDH
+: hearing_impaired: true
+
+? EN-SDH
+: language: en
+  hearing_impaired: true
+
+? EN - SDH
+: language: en
+  hearing_impaired: true
+
+? EN_SDH
+: language: en
+  hearing_impaired: true
+
+? EN.SDH
+: language: en
+  hearing_impaired: true
+
+? EN/SDH
+: language: en
+  hearing_impaired: true
+
+? EN | SDH
+: language: en
+  hearing_impaired: true
+
+? EN, SDH
+: language: en
+  hearing_impaired: true
+
+? 'EN: SDH'
+: language: en
+  hearing_impaired: true
+
+? EN+SDH
+: language: en
+  hearing_impaired: true
+
+? EN~SDH
+: language: en
+  hearing_impaired: true
+
+? NO SDH
+: language: 'no'
+  hearing_impaired: true
+
+? IT SDH
+: language: it
+  hearing_impaired: true
+
+? MY SDH
+: language: my
+  hearing_impaired: true
+
+? FR AD
+: language: fr-FR
+  descriptive: true
+
+? FR HI
+: language: fr-FR
+  hearing_impaired: true
+
+? UK SDH
+: language: en-GB
+  hearing_impaired: true
+
+? EN FORCED
+: language: en
+  forced: true
+
+? en forced
+: language: en
+  forced: true
+
+? hi Forced
+: language: hi
+  forced: true
+
+? hi SDH
+: language: hi
+  hearing_impaired: true
+
+? HI Forced
+: forced: true
+
+? EN Alternate
+: language: en
+  version: alternate
+
+? EN External
+: language: en
+  external: true
+
+? EN - COMMENTARY
+: language: en
+  commentary: true
+
+? COMMENTARY (EN)
+: language: en
+  commentary: true
+
+? LA SDH
+: hearing_impaired: true
+
+? EU Forced
+: forced: true
+
+? ST Forced
+: forced: true
+
+? VO SDH
+: hearing_impaired: true
+
+? und SDH
+: hearing_impaired: true
+
+? KR SDH
+: hearing_impaired: true
+
+? CH Forced
+: forced: true
+
+? No SDH
+: hearing_impaired: true
+
+? No Commentary
+: commentary: true
+
+? NO COMMENTARY
+: commentary: true
+
+? no commentary
+: commentary: true
+
+? My Commentary
+: commentary: true
+
+? MY COMMENTARY
+: commentary: true
+
+? New SDH
+: hearing_impaired: true
+
+? NEW SDH
+: hearing_impaired: true
+
+? New Commentary
+: commentary: true
+
+? Fan SDH
+: hearing_impaired: true
+
+? Fan Commentary
+: commentary: true
+
+? FAN COMMENTARY
+: commentary: true
+
+? FAN Commentary
+: commentary: true
+
+? Her Commentary
+: commentary: true
+
+? Ben Commentary
+: commentary: true
+
+? DE NIRO COMMENTARY
+: language: de
+  commentary: true
+
+? IT Commentary Track
+: commentary: true
+
+? SD SDH
+: hearing_impaired: true
+
+? SD Forced
+: forced: true
+
+? TS Forced
+: forced: true
+
+? Ger SDH
+: language: de
+  hearing_impaired: true
+
+? Ger Forced
+: language: de
+  forced: true
+
+? Jpn Signs
+: language: ja
+  forced: true
+
+? Ron SDH
+: hearing_impaired: true
+
+? English Foreign Parts
+: language: en
+  forced: true
+
+? Foreign Parts
+: forced: true
+
+? Foreign Parts (EN)
+: language: en
+  forced: true
+
+? de Foreign Parts
+: language: de
+  forced: true
+
+? EN AC3 5.1
+: language: en
+
+? EN (AC3 5.1)
+: language: en
+
+? EN AAC Stereo
+: language: en
+
+? en AAC 2.0
+: {}
+
+? EN DTS
+: language: en
+
+? EN DTS-HD MA 5.1
+: language: en
+
+? EN TrueHD Atmos 7.1
+: language: en
+
+? EN E-AC-3 5.1
+: language: en
+
+? EN DDP 5.1
+: language: en
+
+? EN SRT
+: language: en
+
+? en (SRT)
+: language: en
+
+? EN PGS
+: language: en
+
+? EN ASS
+: language: en
+
+? EN VobSub
+: language: en
+
+? EN 1080p H.264
+: language: en
+
+? EN - 640 kbps
+: language: en
+
+? 5.1 EN
+: language: en
+
+? AC3 5.1 EN
+: language: en
+
+? Stereo EN
+: language: en
+
+? DE AC3 5.1
+: language: de
+
+? de (AC3 5.1)
+: language: de
+
+? DTS - DE
+: language: de
+
+? KO AAC 2.0
+: language: ko
+
+? JA FLAC 2.0
+: language: ja
+
+? JA (FLAC 2.0)
+: language: ja
+
+? ES AC3 5.1
+: language: es
+
+? Surround 5.1 - ES
+: language: es
+
+? IT AC3 5.1
+: language: it
+
+? NL SRT
+: language: nl
+
+? NL [SRT]
+: language: nl
+
+? SV PGS
+: language: sv
+
+? HU AC3 2.0
+: language: hu
+
+? FR DTS-HD MA 5.1
+: language: fr-FR
+
+? ENG AC3 5.1
+: language: en
+
+? GER DTS
+: language: de
+
+? JPN FLAC 2.0
+: language: ja
+
+? SPA AC3 2.0
+: language: es
+
+? Subtitles EN
+: language: en
+
+? Subtitles - EN
+: language: en
+
+? 'Subtitles: en'
+: language: en
+
+? Subs EN
+: language: en
+
+? EN Subs
+: language: en
+
+? EN subtitles
+: language: en
+
+? Sub - DE
+: language: de
+
+? Audio EN
+: language: en
+
+? 'Audio: DE'
+: language: de
+
+? Audio - KO
+: language: ko
+
+? Track 1 - EN
+: language: en
+
+? 1. EN
+: language: en
+
+? 01 EN
+: language: en
+
+? EN 1
+: language: en
+
+? 'EN #2'
+: language: en
+
+? EN Full
+: language: en
+
+? EN Original
+: language: en
+
+? EN Dub
+: language: en
+
+? Dub EN
+: language: en
+
+? '[ko]'
+: language: ko
+
+? '{de}'
+: language: de
+
+? Audio JPN
+: language: ja
+
+? Commentary by Kim Ki-duk
+: commentary: true
+
+? Commentary by Guillermo del Toro
+: commentary: true
+
+? Commentary by Guillermo del Toro (ES)
+: language: es
+  commentary: true
+
+? EN Commentary by Ron Howard
+: language: en
+  commentary: true
+
+? EN (CA) HI
+: language: en-CA
+  hearing_impaired: true
+
+? EN CA SDH
+: language: en-CA
+  hearing_impaired: true
+
+? EN AUDIO
+: language: en
+
+? en subs
+: {}
+
+? EN SUBS
+: language: en
+
+? AUDIO EN
+: language: en
+
+? DE AUDIO
+: language: de
+
+? EN New Format XYZ9
+: language: en
+
+? 'Audio: IT'
+: language: it
+
+? DTS - IT
+: language: it
+
+? Audio - en - AAC
+: language: en
+
+? EN E-AC3 5.1
+: language: en
+
+? GER AC-3 2.0
+: language: de
+
+? UK AC3 5.1
+: language: en-GB
+
+? EN SDH AC3
+: language: en
+  hearing_impaired: true
+
+? Subtitles EN SDH
+: language: en
+  hearing_impaired: true
+
+? EN Forced (PGS)
+: language: en
+  forced: true
+
+? EN COMMENTARY
+: language: en
+  commentary: true
+
+? EN Director Commentary
+: language: en
+  commentary: true
+
+? Commentary Track EN
+: language: en
+  commentary: true
+
+? my Commentary
+: commentary: true
+
+? NO AUDIO
+: {}
+
+? no audio
+: {}
+
+? no subs
+: {}
+
+? MY AUDIO
+: {}
+
+? my Language
+: {}
+
+? SUBS CAT
+: {}
+
+? cat track
+: {}
+
+? IT 2
+: {}
+
+? IT (2017)
+: {}
+
+? IT Chapter Two
+: {}
+
+? THIS IS IT
+: {}
+
+? May 2017
+: {}
+
+? MAY 2019
+: {}
+
+? SUN 12
+: {}
+
+? Mac Audio
+: {}
+
+? Track no. 1
+: {}
+
+? HE-AAC 2.0
+: {}
+
+? DTS-ES 6.1
+: {}
+
+? E-AC-3 2.0 @ 224 kbps
+: {}
+
+? Pt. 2
+: {}
+
+? PART VI
+: {}
+
+? MAN ON FIRE 5.1
+: {}
+
+? Full Audio
+: {}
+
+? en vivo
+: {}
+
+? de película
+: {}
+
+? et maintenant
+: {}
+
+? es war einmal
+: {}
+
+? Er ist wieder da
+: {}
+
+? La Casa de Papel
+: {}
+
+? No Time to Die
+: {}
+
+? Suono e immagine
+: {}
+
+? LA VIE EN ROSE
+: {}
+
+? DV HDR10
+: {}
+
+? AV1 10 bit
+: {}
+
+? NO Subtitles
+: {}
+
+? Commentary by Om Puri
+: commentary: true
+
+? English Commentary by Michael Jordan
+: language: en
+  commentary: true
+
+? EN Opus 5.1
+: language: en
+
+? EN IAMF 7.1.4
+: language: en
+
+? HE-AAC v2 EN
+: language: en
+
+? DTS:X EN
+: language: en
+
+? Lektor PL
+: language: pl
+
+? PL Lektor
+: language: pl
+
+? eng subs
+: language: en
+
+? '[en] subs'
+: language: en
+
+? Jpn Stereo
+: language: ja
+
+? NO AC3 5.1
+: language: 'no'
+
+? JA Commentary Track
+: language: ja
+  commentary: true
+
+? SDR - EN
+: language: en
+
+? EN (AU) AAC 2.0
+: language: en-AU
+
+? FR CA 5.1
+: language: fr-CA
+
+? PT BR SDH
+: language: pt-BR
+  hearing_impaired: true
+
+? NO/DA SDH
+: language: 'no'
+  hearing_impaired: true
+
+? JA EN Dual Audio
+: language: ja
+
+? EN+DE SDH
+: language: en
+  hearing_impaired: true
+
+? Venetian
+: language: vec
+
+? Venetian (SDH)
+: hearing_impaired: true
+
+? Standard Estonian (SDH)
+: language: ekk
+  hearing_impaired: true
+
+? Chinese (Traditional, Hong Kong)
+: language: zh-HK
+
+? Mandarin (Simplified) VobSub
+: language: zh-Hans
+
+? French (Parisian) SRT
+: language: fr-FR
+
+? John France (English SRT)
+: language: en
+
+? English, French (CA)
+: language: en
+
+? English / French (Canada)
+: language: en
+
+? English, Latin American Spanish
+: language: en
+
+? English + Spanish (Latin American)
+: language: en
+
+? Spanish, English (US)
+: language: es
+
+? English / Portuguese (Brazil)
+: language: en
+
+? English, French (France), Spanish (Spain)
+: language: en
+
+? English + Chinese (Traditional)
+: language: en
+
+? Japanese & Simplified Chinese
+: language: ja
+
+? German / French (Switzerland)
+: language: de
+
+? English / Latin American Spanish
+: language: en
+
+? English / Canadian French
+: language: en
+
+? EN, FR (CA)
+: language: en
+
+? EN / FR (CA)
+: language: en
+
+? English (Canadian French)
+: language: en
+
+? French, English (CA)
+: language: fr
+
+? American English / Spanish
+: language: en-US
+
+? Mexican Spanish
+: language: es-MX
+
+? IT 5.1
+: language: it
+
+? NO 5.1
+: language: 'no'
+
+? HE 2.0
+: language: he
+
+? IT DTS 5.1
+: {}
+
+? 5.1 IT
+: language: it
+
+? IT - 5.1
+: language: it
+
+? IT (5.1)
+: language: it
+
+? DDP5.1 IT
+: language: it
+
+? en-gb SDH
+: language: en-GB
+  hearing_impaired: true
+
+? en-au SDH
+: language: en-AU
+  hearing_impaired: true
+
+? es-mx AC3
+: language: es-MX
+
+? zh-cn SDH
+: language: zh-CN
+  hearing_impaired: true
+
+? zh-tw SDH
+: language: zh-TW
+  hearing_impaired: true
+
+? pt-br audio
+: language: pt-BR
+
+? pt-br subs
+: language: pt-BR
+
+? Full pt-br
+: language: pt-BR
+
+? fr-ca Full
+: language: fr-CA
+
+? 'Audio: pt-br'
+: language: pt-BR
+
+? Portuguese - pt-br
+: language: pt-BR
+
+? IT-IT SDH
+: language: it-IT
+  hearing_impaired: true
+
+? no-no
+: language: no-NO
+
+? it-is good
+: {}
+
+? the la-la song
+: {}
+
+? Français VFQ Signs
+: language: fr-CA
+  forced: true
+
+? Français (VFQ) Signs
+: language: fr-CA
+  forced: true
+
+? PT BR Signs
+: language: pt-BR
+  forced: true
+
+? English (US) Signs
+: language: en-US
+  forced: true
+
+? Spanish (Latin American) Signs
+: language: es-419
+  forced: true
+
+? Undetermined
+: language: und
+
+? Multiple languages
+: language: mul
+
+? English 419
+: language: en
+
+? A Winter's Tale (English)
+: language: en
+
+? Chinese (Hant)
+: language: zh-Hant
+
+? Mandarin - eng subs
+: language: zh
+
+? Mandarin (tw)
+: language: zh-TW
+
+? Mandarin (EN subs)
+: language: zh
+
+? Mandarin / English
+: language: zh
+
+? French [iT]
+: language: fr
+
+? German (De)
+: language: de
+
+? Spanish (Es)
+: language: es
+
+? Français (Fr)
+: language: fr
+
+? French (Ca)
+: language: fr-CA
+
+? Spanish SDH MX
+: language: es-MX
+  hearing_impaired: true
+
+? English SDH GB
+: language: en-GB
+  hearing_impaired: true
+
+? GB English
+: language: en-GB
+
+? IN ENGLISH
+: language: en
+
+? Spanish, MX
+: language: es-MX
+
+? French, CA
+: language: fr-CA
+
+? Chinese (Traditional, TW)
+: language: zh-TW
+
+? DR. NO
+: {}
+
+? MR. ROBOT
+: {}
+
+? vol. one
+: {}
+
+? 1. en
+: language: en
+
+? SV - FI
+: language: sv
+
+? Swedish, FI
+: language: sv
+
+? FRE / IT
+: language: fr
+
+? FRE - IT
+: language: fr
+
+? EN SDH CA
+: language: en-CA
+  hearing_impaired: true
+
+? English MA 5.1
+: language: en
+
+? English 5.1 CH
+: language: en
+
+? English ( en-us )
+: language: en-US
+
+? English （en-us）
+: language: en-US
+
+? AC3-EN AUDIO
+: language: en
+
+? HI (France)
+: language: fr-FR
+
+? Japan Mandarin film
+: language: zh-JP
+
+? English Japan film
+: language: en-JP
+
+? English SDH (Japan)
+: language: en-JP
+  hearing_impaired: true
+
+? Old Japan - English
+: language: en-JP
+
+? Chinese SDH Hant
+: language: zh-Hant
+  hearing_impaired: true
+
+? Azerbaijani 5.1 Cyrl
+: language: az-Cyrl
+
+? English / Thai
+: language: en
+
+? English （日本）
+: language: en-JP
+
+? French Ca
+: language: fr
+
+? English SD
+: language: en-SD
+
+? Foreign Parts NO
+: forced: true
+  language: 'no'
+
+? Multiple languages (SDH)
+: language: mul
+  hearing_impaired: true
+
+? Non.English.French
+: {}
+
+? LO-FI
+: {}
+
+? US, no
+: language: en-US
+
+? Mandarin Cantonese HK
+: language: zh-HK
+
+? 'Lektor: PL'
+: language: pl
+
+? FR (CA) / English
+: language: en
+
+? FR (CH) / German
+: language: de
+
+? DE (CH) - Italian
+: language: it
+
+? French, CH
+: language: fr-CH
+
+? German - CH
+: language: de-CH
+
+? No (Norway)
+: {}
+
+? It (Italy)
+: {}
+
+? ZH (Traditional) / English
+: language: en
+
+? Norwegian Bokmål [Norway]
+: language: nb-NO
+
+? IT - 2017
+: {}
+
+? French VFQ
+: language: fr-CA
+
+? French (VFF) Forced
+: language: fr-FR
+  forced: true
+
+? fr VFQ
+: language: fr-CA
+
+? French (US)
+: language: fr
+
+? Part III
+: {}
+
+? Commentary Part III
+: commentary: true
+
+? Commentary by Justin Lin
+: commentary: true
+
+? LIN
+: language: ln
+
+? LIN SDH
+: language: ln
+  hearing_impaired: true
+
+? Korean (KO)
+: language: ko
